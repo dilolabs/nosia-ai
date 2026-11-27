@@ -328,7 +328,7 @@ test('public home preserves anchors and prioritizes native Mac installation', as
     assert.deepEqual(await browser.evaluate('[...document.querySelectorAll("main > section[id]")].map(section => section.id)'), ids);
     assert.equal(await browser.evaluate('document.querySelectorAll(".home-hero [data-command], #hero-install").length'), 0);
     assert.equal(await browser.evaluate('document.querySelector("#install-windows").textContent'), 'irm https://get.nosia.ai/install.ps1 | iex');
-    assert.equal(await browser.evaluate('document.querySelector(".home-download").href'), 'https://github.com/dilolabs/nosia/releases/download/v0.6.1/Nosia-Native-arm64.dmg');
+    assert.equal(await browser.evaluate('document.querySelector(".home-download").href'), 'https://github.com/dilolabs/nosia/releases/download/v0.7.0/Nosia-Native-arm64.dmg');
   }
 });
 
@@ -490,7 +490,7 @@ for (const path of ['/', '/en/']) {
         assert.equal(heroBackground, expectedBackground);
         assert.equal(await browser.evaluate('document.documentElement.classList.contains("dark")'), theme === 'dark');
         assert.equal(await browser.evaluate('document.querySelectorAll("#hero-install").length'), 0);
-        assert.equal(await browser.evaluate('document.querySelector(".home-download").href'), 'https://github.com/dilolabs/nosia/releases/download/v0.6.1/Nosia-Native-arm64.dmg');
+        assert.equal(await browser.evaluate('document.querySelector(".home-download").href'), 'https://github.com/dilolabs/nosia/releases/download/v0.7.0/Nosia-Native-arm64.dmg');
         if (process.env.NOSIA_SCREENSHOTS) {
           const language = path === '/' ? 'fr' : 'en';
           await browser.screenshot(`${process.env.NOSIA_SCREENSHOTS}/${language}-${theme}-${width}x${height}.png`);

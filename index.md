@@ -5,7 +5,7 @@ ref: home
 permalink: /
 title: Accueil
 seo_title: "Nosia — Assistant IA open source sur Mac et vos serveurs"
-seo_description: "Votre assistant IA open source pour interroger vos documents et connecter vos outils. Sur Mac ou votre infrastructure, développé par Dilolabs."
+seo_description: "Nosia, l’assistant IA open source de Dilolabs : carnets de notes partagés, recherche dans vos documents et connexions à vos outils. Sur Mac ou vos serveurs."
 schema: [SoftwareApplication, FAQPage]
 ---
 

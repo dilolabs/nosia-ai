@@ -6,8 +6,8 @@ let browser;
 before(async () => { browser = await openBrowser(); });
 after(async () => { if (browser) await browser.close(); });
 
-const download = 'https://github.com/dilolabs/nosia/releases/download/v0.6.1/Nosia-Native-arm64.dmg';
-const release = 'https://github.com/dilolabs/nosia/releases/tag/v0.6.1';
+const download = 'https://github.com/dilolabs/nosia/releases/download/v0.7.0/Nosia-Native-arm64.dmg';
+const release = 'https://github.com/dilolabs/nosia/releases/tag/v0.7.0';
 const film = '/assets/films/nosia-macos-installation-fr-v0.6.1.mp4';
 const homes = [
   { path: '/', lang: 'fr', title: 'Votre IA. Vos documents. Vos outils. Vous gardez la main.', install: 'Installer Nosia', setup: 'Préparer Nosia', local: 'Sur ce Mac' },
@@ -25,6 +25,7 @@ for (const home of homes) {
     assert.doesNotMatch(copy, /RAG|MCP|Docker|OpenAI|API|SSE|curl|PowerShell/);
     assert.equal(await browser.evaluate('document.querySelectorAll(".home-hero pre, .home-hero code, #hero-install").length'), 0);
     assert.equal(await browser.evaluate('document.querySelector(".home-download").href'), download);
+    assert.match(await browser.evaluate('document.querySelector(".home-download").textContent'), /v0\.7\.0/);
     assert.equal(await browser.evaluate('document.querySelector(".home-install-link").getAttribute("href")'), '#quickstart');
     assert.equal(await browser.evaluate('document.querySelector(".home-other-link").getAttribute("href")'), '#other-installations');
     assert.equal(await browser.evaluate('document.querySelector(".header-deploy").textContent'), home.install);
@@ -82,10 +83,12 @@ for (const home of homes) {
     assert.match(setup, new RegExp(home.setup));
     assert.match(setup, /Applications/);
     assert.match(setup, /Nosia-Native-arm64\.dmg/);
-    assert.match(setup, home.lang === 'fr' ? /plusieurs gigaoctets/ : /several gigabytes/);
+    assert.match(setup, home.lang === 'fr' ? /6,94 Go/ : /6\.94 GB/);
     assert.match(setup, home.lang === 'fr' ? /Trousseau/ : /Keychain/);
+    assert.match(setup, /macOS 1\.1 \(13\)/);
     assert.equal(await browser.evaluate('document.querySelector(".mac-download").href'), download);
     assert.equal(await browser.evaluate('document.querySelector(".release-link").href'), release);
+    assert.match(await browser.evaluate('document.querySelector(".release-link").textContent'), /v0\.7\.0/);
     assert.equal(await browser.evaluate('document.querySelectorAll(".mac-steps li").length'), 5);
     assert.equal(await browser.evaluate('document.querySelector("#other-installations").open'), false);
     assert.equal(await browser.evaluate('Boolean(document.querySelector(".mac-installation").compareDocumentPosition(document.querySelector("#other-installations")) & Node.DOCUMENT_POSITION_FOLLOWING)'), true);
@@ -122,6 +125,7 @@ for (const home of homes) {
       assert.equal(state.autoplay, false); assert.equal(state.loop, false); assert.equal(state.ready, 0); assert.equal(state.loading, false);
       assert.match(state.label, home.lang === 'fr' ? /français/ : /French/);
       assert.match(state.caption, home.lang === 'fr' ? /français/ : /French/);
+      assert.match(state.caption, /v0\.6\.1/);
       assert.equal(state.captionIsLast, true);
       assert.equal(state.writtenInCaption, true);
       assert.equal(state.link, film); assert.equal(state.linkVisible, true);
@@ -163,6 +167,12 @@ for (const home of homes) {
     await browser.visit(home.path);
     assert.deepEqual(await browser.evaluate('[...document.querySelectorAll("main > section[id]")].map(section => section.id)'), ['features', 'use-cases-teaser', 'product', 'fonctionnement', 'quickstart', 'description', 'story', 'commitment-teaser', 'community', 'documentation', 'comparisons-teaser', 'demo', 'faq', 'next-step']);
     assert.equal(await browser.evaluate('document.querySelectorAll("#features .card").length'), 3);
+    const features = await browser.evaluate('document.querySelector("#features").textContent');
+    assert.match(features, home.lang === 'fr' ? /Carnets de notes/ : /Notes workspace/);
+    assert.match(features, /Markdown/);
+    const models = await browser.evaluate('document.querySelector("#fonctionnement .how-grid").textContent');
+    assert.match(models, /Olala/);
+    assert.match(models, /BGE-M3/);
     const quote = await browser.evaluate('document.querySelector("#description blockquote").textContent.trim()');
     assert.equal(quote, home.lang === 'fr' ? 'Le droit de comprendre un système, de l’adapter et de pouvoir en changer.' : 'The right to understand a system, adapt it, and be able to switch to another.');
     assert.equal(await browser.evaluate('document.querySelector("#description figcaption a").getAttribute("href")'), home.lang === 'fr' ? '/engagement/' : '/en/commitment/');

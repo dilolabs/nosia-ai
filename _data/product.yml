@@ -2,14 +2,14 @@ fr:
   discover: "Découvrir le fonctionnement"
   by: "Développé par"
   preview_label: "Nosia, en vrai"
-  preview_type: "Application Mac · v0.6.1"
+  preview_type: "Aperçu de l’application Mac"
   preview_caption: "Une question, vos documents, votre espace de travail."
   capture_note: "Capture réelle extraite du tutoriel Mac v0.6.1, interface en français."
   capture_alt: "Application Nosia : nouvelle conversation, champ de question, ajout de PDF et sélection du compte."
   workspace_alt: "Espace de travail Nosia : nouvelle conversation et bouton Importer des sources de connaissances."
   product_eyebrow: "02 — Le produit, en pratique"
   product_title: "Un espace pour poser vos questions. Et avancer."
-  product_intro: "Une conversation pour réfléchir, vos documents pour apporter du contexte. L’interface reste au service de ce que vous cherchez à faire."
+  product_intro: "Une conversation pour réfléchir, vos notes et vos documents pour apporter du contexte. L’interface reste au service de ce que vous cherchez à faire."
   full_capture: "Ouvrir la capture en grand"
   annotations:
     - { title: "Posez votre question", text: "Écrivez avec vos mots, pour explorer une idée ou préparer un contenu." }
@@ -21,8 +21,8 @@ fr:
   how_title: "Vos connaissances. Un modèle. Les bonnes connexions."
   how_intro: "Vous choisissez les briques dont vous avez besoin. Pas besoin de tout connecter pour commencer."
   how:
-    - { icon: "document", title: "Vos documents", text: "Importez les contenus utiles. La recherche documentaire apporte du contexte à vos questions." }
-    - { icon: "spark", title: "Vos modèles", text: "Une configuration locale sur Mac, ou des modèles configurés pour votre instance." }
+    - { icon: "document", title: "Vos notes et documents", text: "Retrouvez vos notes et importez les documents utiles. Nosia peut s’appuyer sur leurs passages pertinents pour vous répondre." }
+    - { icon: "spark", title: "Vos modèles", text: "Par défaut sur une nouvelle installation Mac : Olala pour la conversation et BGE-M3 pour la recherche documentaire. Sur votre serveur, vous choisissez vos modèles." }
     - { icon: "plug", title: "Vos outils", text: "Connectez des services compatibles, avec leurs autorisations, quand votre usage le demande." }
     - { icon: "deploy", title: "Votre déploiement", text: "Sur un Mac compatible ou sur une infrastructure que votre équipe administre." }
   technical: "Et pour les équipes techniques ?"
@@ -62,14 +62,14 @@ en:
   discover: "See how it works"
   by: "Developed by"
   preview_label: "This is Nosia"
-  preview_type: "Mac app · v0.6.1"
+  preview_type: "Mac app preview"
   preview_caption: "A question, your documents, your workspace."
   capture_note: "Actual frame from the Mac v0.6.1 tutorial, French interface."
   capture_alt: "Nosia app: new conversation, question field, PDF attachment and account selection."
   workspace_alt: "Nosia workspace: new conversation and Import knowledge sources button."
   product_eyebrow: "02 — The product in practice"
   product_title: "A place to ask questions. And move forward."
-  product_intro: "A conversation to think things through, your documents to add context. The interface stays focused on what you want to do."
+  product_intro: "A conversation to think things through, your notes and documents to add context. The interface stays focused on what you want to do."
   full_capture: "Open the full-size screenshot"
   annotations:
     - { title: "Ask your question", text: "Use your own words to explore an idea or prepare a piece of writing." }
@@ -81,8 +81,8 @@ en:
   how_title: "Your knowledge. A model. The right connections."
   how_intro: "Choose the building blocks you need. You don’t have to connect everything to get started."
   how:
-    - { icon: "document", title: "Your documents", text: "Import useful content. Document search adds context to your questions." }
-    - { icon: "spark", title: "Your models", text: "A local configuration on Mac, or models configured for your instance." }
+    - { icon: "document", title: "Your notes and documents", text: "Find your notes and import useful documents. Nosia can draw on relevant passages to answer your questions." }
+    - { icon: "spark", title: "Your models", text: "New Mac installations default to Olala for chat and BGE-M3 for document search. On your own server, you choose your models." }
     - { icon: "plug", title: "Your tools", text: "Connect compatible services, with their permissions, when your use case calls for it." }
     - { icon: "deploy", title: "Your deployment", text: "On a compatible Mac or on infrastructure administered by your team." }
   technical: "What about the technical details?"

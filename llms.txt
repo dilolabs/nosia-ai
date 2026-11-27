@@ -1,10 +1,12 @@
 # Nosia
 
-> Nosia is an open-source AI assistant developed by Dilolabs for working with documents and tools. Use the native Mac app or deploy the platform on your infrastructure. Retrieval Augmented Generation (RAG) adds document context; Model Context Protocol (MCP) connects tools. The platform also offers an OpenAI-compatible API and configurable agent skills.
+> Nosia is an open-source AI assistant developed by Dilolabs for working with notes, documents and tools. Use the native Mac app or deploy the platform on your infrastructure. Retrieval Augmented Generation (RAG) adds context from documents and shared account notes; Model Context Protocol (MCP) connects tools. The platform also offers an OpenAI-compatible API and configurable agent skills.
 
 ## Key facts
 - License: MIT (open source). Repository: https://github.com/dilolabs/nosia
-- Native Mac v0.6.1: Apple silicon M1 or later, macOS 26.5 or later; plan for 16 GB memory and initial downloads. DMG: https://github.com/dilolabs/nosia/releases/tag/v0.6.1
+- Nosia for macOS 1.1 (13), published with Nosia v0.7.0: Apple silicon M1 or later, macOS 26.5 or later; plan for 16 GB memory. New installations use Olala for chat and BGE-M3 for document search, with an initial model download of about 6.94 GB.
+- Mac DMG: https://github.com/dilolabs/nosia/releases/download/v0.7.0/Nosia-Native-arm64.dmg
+- Release notes: https://github.com/dilolabs/nosia/releases/tag/v0.7.0
 - Linux/Windows command-line installation and prerequisites: https://github.com/dilolabs/nosia#quickstart
 - OpenAI-compatible API: test compatibility with the functions and models your client needs.
 - Data processing depends on hosting, models and external services configured. Local hosting alone does not guarantee privacy or compliance.

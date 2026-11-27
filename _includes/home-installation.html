@@ -6,7 +6,7 @@
     <div class="mac-installation">
       <div>
         <ol class="mac-steps">{% for step in home.steps %}<li>{{ step }}</li>{% endfor %}</ol>
-        <a class="btn btn-primary mac-download" href="{{ macos.download_url }}" aria-describedby="install-requirements">{{ home.download }}</a>
+        <a class="btn btn-primary mac-download" href="{{ macos.download_url }}" aria-describedby="install-requirements">{{ home.download }} · v{{ macos.version }}</a>
       </div>
       <figure class="mac-video">
         <video controls playsinline preload="none" poster="{{ '/assets/images/nosia-installation-poster.webp' | relative_url }}" width="{{ macos.video_width }}" height="{{ macos.video_height }}" aria-label="{{ home.video_label | escape }}">
@@ -21,7 +21,8 @@
       <h3 id="mac-preflight-title">{{ home.before_install }}</h3>
       {% include mac-requirements.html id="install-requirements" %}
       <p>{{ home.setup_downloads }}</p><p>{{ home.permissions }}</p>
-      <p>{{ home.signed }} <a class="release-link" href="{{ macos.release_url }}">{{ home.release }}</a></p>
+      <p>{{ home.update }}</p>
+      <p>{{ home.native_app }} {{ macos.app_version }} · <a class="release-link" href="{{ macos.release_url }}">{{ home.release }} v{{ macos.version }}</a></p>
     </aside>
     <details id="other-installations" class="other-installations">
       <summary>{{ home.other_title }}</summary><p>{{ home.other_intro }}</p>

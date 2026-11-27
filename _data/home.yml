@@ -2,7 +2,7 @@ fr:
   eyebrow: "L’intelligence artificielle, à votre façon"
   title: "Votre IA. Vos documents. Vos outils."
   title_accent: "Vous gardez la main."
-  intro: "Retrouvez une information, explorez un dossier ou préparez un texte avec Nosia, votre assistant d’intelligence artificielle."
+  intro: "Retrouvez une information dans vos notes et vos documents ou préparez un texte avec Nosia, votre assistant d’intelligence artificielle."
   summary: "Sur votre Mac ou sur votre infrastructure. À vous de choisir."
   privacy: "Dans l’espace « Sur ce Mac », l’IA fonctionne sur votre ordinateur, où vos échanges et vos fichiers sont conservés."
   download: "Télécharger pour Mac"
@@ -23,12 +23,13 @@ fr:
     - "Cliquez sur Préparer Nosia et suivez les indications à l’écran."
     - "Posez votre première question ou importez vos premiers documents."
   before_install: "Avant de commencer"
-  setup_downloads: "La préparation initiale nécessite une connexion internet et télécharge plusieurs gigaoctets. Prévoyez aussi de l’espace pour vos documents."
+  setup_downloads: "La préparation initiale nécessite une connexion internet et télécharge environ 6,94 Go pour les deux modèles. Prévoyez aussi de l’espace pour vos documents."
   permissions: "macOS peut demander votre mot de passe administrateur pour installer un composant Apple, ainsi que l’accès au réseau local et au Trousseau, qui conserve les identifiants. Nosia vous guide dans ces étapes."
-  signed: "L’application est signée par Dilolabs et notarisée par Apple : Apple a effectué ses vérifications de sécurité."
-  release: "Voir les détails de la version 0.6.1"
+  native_app: "Nosia pour macOS"
+  update: "Vous utilisez déjà Nosia ? Ouvrez Réglages → Général → Mises à jour du serveur. Vos modèles actuels sont conservés. Les notes de version expliquent comment adopter les nouveaux modèles et reconstruire l’index de recherche."
+  release: "Notes de version de Nosia"
   video_label: "Installer Nosia sur Mac — vidéo en français"
-  video_caption: "Installation pas à pas, en français (1 min 48 s)."
+  video_caption: "Tutoriel en français enregistré avec Nosia v0.6.1 (1 min 48 s)."
   video_open: "Ouvrir la vidéo"
   video_written: "Vous pouvez suivre toutes les étapes écrites sans regarder la vidéo."
   other_title: "Autres installations : Linux et Windows"
@@ -40,10 +41,10 @@ fr:
   features_title: "Votre savoir, plus accessible"
   features_intro: "Au travail, dans une association ou pour vos projets : partez d’un besoin concret."
   features:
-    - { icon: "book", title: "Retrouver une information", text: "Une procédure se cache dans vos documents ? Importez-les et posez votre question, plutôt que de tout relire.", example: "« Quelle est la procédure de retour ? »" }
-    - { icon: "document", title: "Comprendre un dossier", text: "Un document demande une deuxième lecture ? Interrogez son contenu pour en dégager les points à vérifier.", example: "« Quels sont les points clés de ce dossier ? »" }
+    - { icon: "book", title: "Carnets de notes", text: "Rédigez des comptes rendus ou importez des dossiers Markdown. Les notes sont partagées dans votre compte, et Nosia peut les citer dans ses réponses.", example: "« Qu’avons-nous décidé lors de la dernière réunion ? »" }
+    - { icon: "document", title: "Retrouver une information", text: "Une procédure se cache dans vos documents ? Importez-les et posez votre question, plutôt que de tout relire.", example: "« Quelle est la procédure de retour ? »" }
     - { icon: "chat", title: "Préparer un contenu", text: "Une page blanche à dépasser ? Demandez une première formulation, puis ajustez-la avec votre expérience.", example: "« Aide-moi à rédiger un message d’accueil. »" }
-  caution: "Une IA peut se tromper. Vérifiez les réponses importantes dans les documents d’origine."
+  caution: "Une IA peut se tromper. Vérifiez les réponses importantes dans les notes et documents d’origine."
   usecases_title: "Un besoin concret en tête ?"
   usecases_intro: "Découvrez comment Nosia peut aider une petite entreprise, une association ou une équipe à retrouver et transmettre ses connaissances."
   usecases_link: "Découvrir les cas d’usage"
@@ -60,7 +61,7 @@ fr:
     - q: "Puis-je faire confiance à toutes les réponses ?"
       a: "Non. Comme toute IA, Nosia peut se tromper ou mal interpréter un document. Vérifiez les informations importantes et ne remplacez pas un avis professionnel par une réponse automatique."
     - q: "Quels modèles et outils puis-je utiliser ?"
-      a: "L’installation Mac fournit une configuration locale. Pour une instance d’équipe, les modèles se configurent selon votre matériel et vos besoins. La plateforme permet aussi des connexions via le Model Context Protocol (MCP), un protocole ouvert reliant l’IA à des outils. Vérifiez les accès et les données transmis à chaque service."
+      a: "Sur une nouvelle installation Mac, Olala et BGE-M3 fonctionnent localement. Pour une instance d’équipe, les modèles se configurent selon votre matériel et vos besoins. La plateforme permet aussi des connexions via le Model Context Protocol (MCP), un protocole ouvert reliant l’IA à des outils. Vérifiez les accès et les données transmis à chaque service."
     - q: "Dilolabs peut-il m’accompagner ?"
       a: "Oui. Dilolabs, l’entreprise qui développe Nosia, propose un accompagnement autour de vos usages, du déploiement et de la prise en main. Le lien de contact ci-dessous permet d’expliquer votre besoin, sans présumer d’un tarif ou d’un engagement."
     - q: "Que se passe-t-il quand je ferme Nosia ?"
@@ -101,7 +102,7 @@ en:
   eyebrow: "Artificial intelligence, on your terms"
   title: "Your AI. Your documents. Your tools."
   title_accent: "You stay in control."
-  intro: "Find information, explore a document or prepare a piece of writing with Nosia, your artificial intelligence assistant."
+  intro: "Find information in your notes and documents or draft a text with Nosia, your artificial intelligence assistant."
   summary: "On your Mac or on your infrastructure. The choice is yours."
   privacy: "In the “On this Mac” workspace, AI runs on your computer, where your conversations and files are stored."
   download: "Download for Mac"
@@ -122,12 +123,13 @@ en:
     - "Click Set Up Nosia and follow the on-screen instructions."
     - "Ask your first question or import your first documents."
   before_install: "Before you begin"
-  setup_downloads: "Initial setup needs an internet connection and downloads several gigabytes. Allow additional storage space for your documents."
+  setup_downloads: "Initial setup needs an internet connection and downloads about 6.94 GB for the two models. Allow additional storage space for your documents."
   permissions: "macOS may ask for your administrator password to install an Apple component, as well as access to the local network and Keychain, which stores credentials. Nosia guides you through these steps."
-  signed: "The app is signed by Dilolabs and notarized by Apple, which has performed its security checks."
-  release: "See version 0.6.1 details"
+  native_app: "Nosia for macOS"
+  update: "Already using Nosia? Open Settings → General → Server Updates. Your current models stay in place. The release notes explain how to switch to the new models and rebuild the search index."
+  release: "Nosia release notes for"
   video_label: "Install Nosia on Mac — video in French"
-  video_caption: "Step-by-step installation in French (1 min 48 s)."
+  video_caption: "French tutorial recorded with Nosia v0.6.1 (1 min 48 s)."
   video_open: "Open the video"
   video_written: "You can follow all the written steps without watching the video."
   other_title: "Other installations: Linux and Windows"
@@ -139,10 +141,10 @@ en:
   features_title: "Make your knowledge easier to use"
   features_intro: "At work, in an association or for your own projects: start with a practical need."
   features:
-    - { icon: "book", title: "Find information", text: "A procedure buried in your documents? Import them and ask your question instead of rereading every page.", example: "“What is our returns procedure?”" }
-    - { icon: "document", title: "Understand a document", text: "A document needs a second look? Ask about its content to identify the points worth checking.", example: "“What are the key points in this document?”" }
+    - { icon: "book", title: "Notes workspace", text: "Write meeting notes or import folders of Markdown files. Notes are shared within your account, and Nosia can cite them in its answers.", example: "“What did we decide at the last meeting?”" }
+    - { icon: "document", title: "Find information", text: "A procedure buried in your documents? Import them and ask your question instead of rereading every page.", example: "“What is our returns procedure?”" }
     - { icon: "chat", title: "Prepare a piece of writing", text: "A blank page to get past? Ask for a first draft, then adapt it with your own experience.", example: "“Help me write a welcome message.”" }
-  caution: "AI can make mistakes. Check important answers against the original documents."
+  caution: "AI can make mistakes. Check important answers against the original notes and documents."
   usecases_title: "Have a practical need in mind?"
   usecases_intro: "See how Nosia can help a small business, an association or a team find information and pass on knowledge."
   usecases_link: "Explore use cases"
@@ -159,7 +161,7 @@ en:
     - q: "Can I trust every answer?"
       a: "No. Like any AI, Nosia can make mistakes or misinterpret a document. Check important information and do not replace professional advice with an automatic answer."
     - q: "Which models and tools can I use?"
-      a: "The Mac installation includes a local AI configuration. For a team instance, models are configured to suit your hardware and needs. The platform also supports connections through the Model Context Protocol (MCP), an open protocol linking AI to tools. Review the permissions and data sent to each service."
+      a: "On a new Mac installation, Olala and BGE-M3 run locally. For a team instance, models are configured to suit your hardware and needs. The platform also supports connections through the Model Context Protocol (MCP), an open protocol linking AI to tools. Review the permissions and data sent to each service."
     - q: "Can Dilolabs help me get started?"
       a: "Yes. Dilolabs, the company developing Nosia, can help with your use cases, deployment and onboarding. Use the contact link below to describe your needs; no price or commitment is implied."
     - q: "What happens when I close Nosia?"

@@ -1,10 +1,11 @@
 macos:
-  version: "0.6.1"
+  version: "0.7.0"
+  app_version: "1.1 (13)"
   chip: "Apple M1"
   minimum_macos: "26.5"
   memory_gb: 16
-  download_url: "https://github.com/dilolabs/nosia/releases/download/v0.6.1/Nosia-Native-arm64.dmg"
-  release_url: "https://github.com/dilolabs/nosia/releases/tag/v0.6.1"
+  download_url: "https://github.com/dilolabs/nosia/releases/download/v0.7.0/Nosia-Native-arm64.dmg"
+  release_url: "https://github.com/dilolabs/nosia/releases/tag/v0.7.0"
   video: "/assets/films/nosia-macos-installation-fr-v0.6.1.mp4"
   video_width: 1048
   video_height: 720
