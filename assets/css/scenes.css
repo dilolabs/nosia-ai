@@ -1,0 +1,9 @@
+/* Nosia « Aurore » — static light, scenes, recreated app, night chapter and page templates.
+   Spec: docs/superpowers/specs/2026-12-11-site-spectaculaire-design.md
+   Section backgrounds sit under the aurora canvas: they show only without JS, without WebGL or in reduced motion.
+   Never use the `background` shorthand on a [data-scene] element: it would erase this static light. */
+:root { --fallback-mint: #e3f1df; --fallback-leaf: #c4ebcb; --fallback-morning: #e6ece3; --manifesto-dim: #848b84; }
+.dark { --fallback-mint: #14251a; --fallback-leaf: #183a22; --fallback-morning: #111a14; --manifesto-dim: #7c867d; }
+[data-scene="dawn"] { background-image: radial-gradient(48% 70% at 88% 18%, var(--fallback-leaf), var(--fallback-mint) 42%, transparent 75%), radial-gradient(34% 50% at 62% 0%, var(--fallback-mint), transparent 70%); }
+[data-scene="morning"] { background-image: linear-gradient(var(--fallback-morning), transparent 70%); }
+[data-scene="aurora"] { background-image: radial-gradient(70% 90% at 50% 105%, var(--fallback-leaf), var(--fallback-mint) 45%, transparent 80%); }
