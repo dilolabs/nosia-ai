@@ -80,3 +80,60 @@ test('motion starts in the head, honours reduced motion and a paused choice surv
   await browser.evaluate(`${toggle}.click()`);
   assert.equal(await browser.evaluate('sessionStorage.getItem("nosia-motion")'), null);
 });
+
+test('every home section declares the light it lives in', async () => {
+  for (const path of ['/', '/en/']) {
+    await browser.visit(path, { javascript: false });
+    assert.deepEqual(await browser.evaluate('[...document.querySelectorAll("main > section")].filter(section => !section.dataset.scene).map(section => section.id || section.className)'), [], path);
+    assert.deepEqual(await browser.evaluate('[...new Set([...document.querySelectorAll("main [data-scene]")].map(node => node.dataset.scene))].sort()'), ['aurora', 'dawn', 'day', 'morning', 'night'], path);
+  }
+});
+
+test('one aurora canvas runs under the content and stays out of the accessibility tree', async () => {
+  await browser.visit('/');
+  await browser.waitFor(`${aurora}?.dataset.state === 'running'`);
+  const canvas = await browser.evaluate(`(() => {
+    const node = ${aurora};
+    const style = getComputedStyle(node);
+    return { count: document.querySelectorAll('canvas').length, hidden: node.getAttribute('aria-hidden'), position: style.position, layer: style.zIndex, events: style.pointerEvents, content: getComputedStyle(document.querySelector('main .container')).zIndex, scene: node.dataset.scene };
+  })()`);
+  assert.deepEqual(canvas, { count: 1, hidden: 'true', position: 'fixed', layer: '0', events: 'none', content: '1', scene: 'dawn' });
+  await browser.waitFor(`Number(${aurora}.dataset.frames) > 3`);
+});
+
+test('the aurora falls back to static light without WebGL, in reduced motion and without JavaScript', async () => {
+  for (const options of [{ webgl: false }, { reduced: true }]) {
+    await browser.visit('/', options);
+    await browser.waitFor(`${aurora}.dataset.state === 'fallback'`);
+    assert.equal(await browser.evaluate(`getComputedStyle(${aurora}).display`), 'none', JSON.stringify(options));
+  }
+  await browser.visit('/', { javascript: false });
+  assert.equal(await browser.evaluate(`getComputedStyle(${aurora}).display`), 'none');
+  assert.match(await browser.evaluate('getComputedStyle(document.querySelector(".home-hero")).backgroundImage'), /radial-gradient/);
+});
+
+test('pausing freezes the aurora and resuming restarts it', async () => {
+  await browser.visit('/');
+  await browser.waitFor(`${aurora}.dataset.state === 'running' && Number(${aurora}.dataset.frames) > 0`);
+  await browser.evaluate('document.querySelector("[data-motion-toggle]").click()');
+  assert.equal(await browser.evaluate(`${aurora}.dataset.state`), 'paused');
+  const frames = Number(await browser.evaluate(`${aurora}.dataset.frames`));
+  await new Promise(resolve => setTimeout(resolve, 400));
+  assert.equal(Number(await browser.evaluate(`${aurora}.dataset.frames`)), frames);
+  await browser.evaluate('document.querySelector("[data-motion-toggle]").click()');
+  await browser.waitFor(`${aurora}.dataset.state === 'running' && Number(${aurora}.dataset.frames) > ${frames + 2}`);
+});
+
+test('the aurora goes idle in reading scenes and wakes up on scroll', async () => {
+  await browser.visit('/', { width: 1280, height: 900 });
+  await browser.waitFor(`${aurora}.dataset.state === 'running'`);
+  await browser.evaluate('document.querySelector("#other-installations").scrollIntoView({ block: "center", behavior: "instant" })');
+  await browser.waitFor(`${aurora}.dataset.scene === 'day' && ${aurora}.dataset.state === 'idle'`, { timeout: 8000 });
+  await browser.evaluate('scrollTo({ top: 0, behavior: "instant" })');
+  await browser.waitFor(`${aurora}.dataset.state === 'running' && ${aurora}.dataset.scene === 'dawn'`);
+});
+
+test('scene scripts stay within the JavaScript budget', async () => {
+  const total = await directoryBytes('assets/js/scenes', name => name.endsWith('.js'));
+  assert.ok(total <= 61440, `JS: ${total} bytes for a 61440-byte budget`);
+});

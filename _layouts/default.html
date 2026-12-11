@@ -4,6 +4,7 @@
   {% include head.html %}
 </head>
 <body class="page-{{ page.ref | default: 'error' }}">
+  {% include aurora-canvas.html %}
   {% assign t = site.data.translations[page.lang] %}
   <a class="skip-link" href="#main-content">{{ t.skip_link }}</a>
   {% include header.html %}
