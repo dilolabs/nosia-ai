@@ -9,7 +9,7 @@ after(async () => { if (browser) await browser.close(); });
 for (const path of ['/', '/en/']) {
   test(`${path} shows the actual product and identifies its developer`, async () => {
     await browser.visit(path);
-    assert.equal(await browser.evaluate('Boolean(document.querySelector(".home-hero picture img[data-product-capture]"))'), true);
+    assert.equal(await browser.evaluate('Boolean(document.querySelector(".home-hero [data-demo] .scenario-badge"))'), true);
     assert.equal(await browser.evaluate(`document.querySelector('.home-hero a[href="https://dilolabs.fr/"]')?.checkVisibility()`), true);
     await browser.evaluate('document.querySelector("#product img").scrollIntoView(); document.querySelector("#product img").decode()');
     assert.equal(await browser.evaluate('document.querySelector("#product img").naturalWidth > 800'), true);

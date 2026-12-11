@@ -137,3 +137,37 @@ test('scene scripts stay within the JavaScript budget', async () => {
   const total = await directoryBytes('assets/js/scenes', name => name.endsWith('.js'));
   assert.ok(total <= 61440, `JS: ${total} bytes for a 61440-byte budget`);
 });
+
+for (const [path, lang] of [['/', 'fr'], ['/en/', 'en']]) {
+  test(`opening ${lang} stages the recreated app as an honest illustration`, async () => {
+    await browser.visit(path, { width: 1440, height: 900, reduced: true });
+    const hero = await browser.evaluate(`(() => {
+      const figure = document.querySelector('.home-hero [data-demo]');
+      const scene = figure.querySelector('.hero-scene');
+      return {
+        badge: figure.querySelector('.scenario-badge').textContent.trim(),
+        alternative: figure.querySelector('figcaption .visually-hidden').textContent,
+        hidden: scene.getAttribute('aria-hidden'),
+        focusable: scene.querySelectorAll('a, button, input, textarea, select, [tabindex]').length,
+        state: figure.querySelector('[data-app]').dataset.state,
+        title: parseFloat(getComputedStyle(document.querySelector('.home-hero .hero-title')).fontSize),
+        documents: figure.querySelectorAll('.hero-doc').length,
+        safe: document.querySelector('.hero-copy').hasAttribute('data-aurora-safe')
+      };
+    })()`);
+    assert.deepEqual(hero, {
+      badge: lang === 'fr' ? 'Scénario illustratif' : 'Illustrative scenario',
+      alternative: hero.alternative, hidden: 'true', focusable: 0, state: 'done', title: 84, documents: 3, safe: true
+    });
+    assert.match(hero.alternative, lang === 'fr' ? /Qu’avons-nous décidé/ : /What did we decide/);
+  });
+}
+
+test('the recreated app keeps the real product wording', async () => {
+  await browser.visit('/', { reduced: true });
+  const copy = await browser.evaluate('document.querySelector(".home-hero [data-app]").textContent.replace(/\\s+/g, " ")');
+  for (const label of ['Votre espace de travail', 'Posez votre question…', 'Nosia peut se tromper, vérifiez l’essentiel.', 'Recherche dans vos documents…', 'Assistant', '2 sources']) assert.ok(copy.includes(label), label);
+  await browser.visit('/en/', { reduced: true });
+  const english = await browser.evaluate('document.querySelector(".home-hero [data-app]").textContent.replace(/\\s+/g, " ")');
+  for (const label of ['Your workspace', 'Ask anything…', 'Nosia can make mistakes, check what matters.', 'Looking through your documents...', 'Assistant', '2 sources']) assert.ok(english.includes(label), label);
+});

@@ -1,0 +1,15 @@
+{%- assign home = site.data.home[page.lang] -%}
+{%- assign demo = home.demo -%}
+<figure class="hero-product hero-stage" data-demo data-phases='{{ demo.phases | jsonify | escape }}'>
+  <div class="hero-scene" aria-hidden="true">
+    {% for document in demo.documents %}<div class="hero-doc hero-doc-{{ forloop.index }}"><b><em>{{ document.kind }}</em>{{ document.title }}</b><i></i><i></i><i></i></div>{% endfor %}
+    <div class="app-host">{% include scene-app.html state="done" %}</div>
+  </div>
+  <figcaption class="hero-caption">
+    <span class="scenario-badge">{{ demo.label }}</span>
+    <span>{{ demo.caption }}</span>
+    <span class="visually-hidden">{{ demo.alt }}</span>
+    <button type="button" class="text-link demo-replay" data-demo-replay hidden>{% include icon.html name="replay" %}{{ demo.replay }}</button>
+  </figcaption>
+  <p class="home-privacy">{{ home.privacy }}</p>
+</figure>

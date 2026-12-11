@@ -98,6 +98,33 @@ fr:
   demo_link: "Voir la démonstration sur YouTube"
   license: "Sous licence"
   website: "Site web"
+  demo:
+    label: "Scénario illustratif"
+    caption: "Démonstration recréée d’après l’interface de Nosia ; la question et la réponse sont des exemples."
+    alt: "Démonstration : la question « Qu’avons-nous décidé lors de la dernière réunion ? » reçoit une réponse qui s’appuie sur deux sources, le compte rendu du 12 novembre et la procédure de retour."
+    replay: "Rejouer la démonstration"
+    window_title: "Votre espace de travail"
+    greeting: "Bonjour"
+    lede: "Interrogez Nosia sur vos sources, ou reprenez votre travail en cours."
+    placeholder: "Posez votre question…"
+    pdf: "PDF"
+    account_label: "Compte"
+    disclaimer: "Nosia peut se tromper, vérifiez l’essentiel."
+    question: "Qu’avons-nous décidé lors de la dernière réunion ?"
+    phases:
+      - { title: "Recherche", detail: "Recherche dans vos documents…" }
+      - { title: "Récupération", detail: "Récupération du contexte pertinent…" }
+      - { title: "Génération", detail: "Rédaction de la réponse…" }
+    role: "Assistant"
+    answer: "D’après le compte rendu du 12 novembre, l’équipe a validé la nouvelle procédure de retour, à publier avant la fin du mois. Le prochain point d’étape est fixé au 3 décembre."
+    sources_label: "2 sources"
+    sources:
+      - { title: "Compte rendu — 12 novembre", meta: "Note" }
+      - { title: "Procédure de retour", meta: "procedure-retours.pdf" }
+    documents:
+      - { kind: "NOTE", title: "Compte rendu — 12 nov." }
+      - { kind: "PDF", title: "procedure-retours.pdf" }
+      - { kind: "MD", title: "guide-accueil.md" }
 en:
   eyebrow: "Artificial intelligence, on your terms"
   title: "Your AI. Your documents. Your tools."
@@ -198,3 +225,30 @@ en:
   demo_link: "Open the existing demonstration"
   license: "Licensed under"
   website: "Website"
+  demo:
+    label: "Illustrative scenario"
+    caption: "Demo recreated from the Nosia interface; the question and answer are examples."
+    alt: "Demo: the question “What did we decide at the last meeting?” gets an answer grounded in two sources, the November 12 meeting notes and the returns procedure."
+    replay: "Replay the demo"
+    window_title: "Your workspace"
+    greeting: "Good morning"
+    lede: "Ask Nosia about your sources, or pick up where you left off."
+    placeholder: "Ask anything…"
+    pdf: "PDF"
+    account_label: "Account"
+    disclaimer: "Nosia can make mistakes, check what matters."
+    question: "What did we decide at the last meeting?"
+    phases:
+      - { title: "Searching", detail: "Looking through your documents..." }
+      - { title: "Retrieving", detail: "Retrieving relevant context..." }
+      - { title: "Generating", detail: "Crafting the response..." }
+    role: "Assistant"
+    answer: "According to the November 12 meeting notes, the team approved the new returns procedure, to be published before the end of the month. The next check-in is set for December 3."
+    sources_label: "2 sources"
+    sources:
+      - { title: "Meeting notes — November 12", meta: "Note" }
+      - { title: "Returns procedure", meta: "returns-procedure.pdf" }
+    documents:
+      - { kind: "NOTE", title: "Meeting notes — Nov 12" }
+      - { kind: "PDF", title: "returns-procedure.pdf" }
+      - { kind: "MD", title: "welcome-guide.md" }
