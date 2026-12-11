@@ -103,6 +103,11 @@ export async function openBrowser() {
     await cdp('Runtime.enable');
     await cdp('Network.enable');
     await cdp('Network.setBlockedURLs', { urls: ['https://*'] });
+    async function evaluate(expression) {
+      const result = await cdp('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
+      if (result.exceptionDetails) throw new Error(JSON.stringify(result.exceptionDetails));
+      return result.result.value;
+    }
     return {
       origin,
       cdp,
@@ -111,12 +116,19 @@ export async function openBrowser() {
         events.on('Network.requestWillBeSent', handler);
         return () => events.off('Network.requestWillBeSent', handler);
       },
-      async evaluate(expression) {
-        const result = await cdp('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
-        if (result.exceptionDetails) throw new Error(JSON.stringify(result.exceptionDetails));
-        return result.result.value;
+      evaluate,
+      async waitFor(expression, { timeout = 5000, interval = 50 } = {}) {
+        const deadline = Date.now() + timeout;
+        for (;;) {
+          const value = await evaluate(expression);
+          if (value) return value;
+          if (Date.now() >= deadline) throw new Error(`waitFor timed out: ${expression}`);
+          await new Promise(resolveWait => setTimeout(resolveWait, interval));
+        }
       },
       async visit(path = '/', options = {}) {
+        // Read before clearing storage: Storage.clearDataForOrigin also empties sessionStorage.
+        const motion = options.keepMotion ? await evaluate("(() => { try { return sessionStorage.getItem('nosia-motion'); } catch (error) { return null; } })()") : null;
         await cdp('Emulation.setScriptExecutionDisabled', { value: options.javascript === false });
         await cdp('Emulation.setDeviceMetricsOverride', {
           width: options.width || 1280, height: options.height || 900,
@@ -127,10 +139,25 @@ export async function openBrowser() {
           { name: 'prefers-reduced-motion', value: options.reduced ? 'reduce' : 'no-preference' }
         ] });
         await cdp('Storage.clearDataForOrigin', { origin, storageTypes: 'local_storage' });
-        // Local UI initialization must not wait for third-party media or analytics.
-        const loaded = once(events, 'Page.domContentEventFired', { signal: AbortSignal.timeout(10000) });
-        await cdp('Page.navigate', { url: origin + path });
-        await loaded;
+        // Each visit starts with animations playing, unless a test checks that a pause persists.
+        // Page.navigate starts a fresh sessionStorage, unlike a same-tab link: keepMotion carries the choice over.
+        const sources = [];
+        if (options.keepMotion) {
+          if (motion) sources.push(`try { sessionStorage.setItem('nosia-motion', ${JSON.stringify(motion)}); } catch (error) {}`);
+        } else {
+          sources.push("try { sessionStorage.removeItem('nosia-motion'); } catch (error) {}");
+        }
+        if (options.webgl === false) sources.push("HTMLCanvasElement.prototype.getContext = new Proxy(HTMLCanvasElement.prototype.getContext, { apply(target, self, args) { return /webgl/i.test(String(args[0])) ? null : Reflect.apply(target, self, args); } });");
+        const injected = [];
+        for (const source of sources) injected.push(await cdp('Page.addScriptToEvaluateOnNewDocument', { source }));
+        try {
+          // Local UI initialization must not wait for third-party media or analytics.
+          const loaded = once(events, 'Page.domContentEventFired', { signal: AbortSignal.timeout(10000) });
+          await cdp('Page.navigate', { url: origin + path });
+          await loaded;
+        } finally {
+          for (const { identifier } of injected) await cdp('Page.removeScriptToEvaluateOnNewDocument', { identifier });
+        }
       },
       async screenshot(path) {
         const { data } = await cdp('Page.captureScreenshot', { format: 'png' });
