@@ -26,6 +26,11 @@ fr:
   copy: "Copier"
   copied: "Copié"
   copy_failed: "Copie impossible. Sélectionnez la commande pour la copier."
+  pause_animations: "Mettre en pause les animations"
+  usecase_toc: "Sommaire des cas d’usage"
+  usecase_need: "Le besoin :"
+  usecase_solution: "Avec Nosia :"
+  example_label: "Exemple illustratif"
 
 en:
   home: "Nosia Home"
@@ -55,3 +60,8 @@ en:
   copy: "Copy"
   copied: "Copied"
   copy_failed: "Unable to copy. Select the command to copy it manually."
+  pause_animations: "Pause animations"
+  usecase_toc: "Use cases on this page"
+  usecase_need: "The need:"
+  usecase_solution: "With Nosia:"
+  example_label: "Illustrative example"

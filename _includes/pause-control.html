@@ -1,0 +1,6 @@
+{%- comment -%} WCAG 2.2.2: stops the aurora, the demo and floating documents. Revealed by assets/js/scenes/motion.js. {%- endcomment -%}
+{%- assign t = site.data.translations[page.lang] -%}
+<button type="button" class="motion-toggle" data-motion-toggle aria-pressed="false" hidden>
+  <span class="motion-toggle-icon">{% include icon.html name="pause" class="icon-pause" %}{% include icon.html name="play" class="icon-play" %}</span>
+  <span>{{ t.pause_animations }}</span>
+</button>

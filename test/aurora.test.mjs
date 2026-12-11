@@ -53,3 +53,30 @@ test('stylesheets stay within the Aurore budget', async () => {
   assert.ok(total <= 93258, `CSS: ${total} bytes for a 93258-byte budget`);
   assert.equal(await directoryBytes('assets/css', name => name === 'scenes.css') > 0, true);
 });
+
+test('motion starts in the head, honours reduced motion and a paused choice survives navigation', async () => {
+  const toggle = 'document.querySelector("[data-motion-toggle]")';
+  await browser.visit('/', { javascript: false });
+  assert.equal(await browser.evaluate('document.documentElement.hasAttribute("data-motion")'), false);
+  assert.equal(await browser.evaluate(`getComputedStyle(${toggle}).display`), 'none');
+  await browser.visit('/', { reduced: true });
+  await browser.waitFor(ready);
+  assert.equal(await browser.evaluate('document.documentElement.dataset.motion'), 'reduced');
+  assert.equal(await browser.evaluate(`${toggle}.hidden`), true);
+  await browser.visit('/');
+  await browser.waitFor(ready);
+  assert.equal(await browser.evaluate('document.documentElement.dataset.motion'), 'full');
+  assert.equal(await browser.evaluate(`${toggle}.hidden`), false);
+  assert.equal(await browser.evaluate(`${toggle}.getAttribute('aria-pressed')`), 'false');
+  assert.match(await browser.evaluate(`${toggle}.textContent`), /Mettre en pause les animations/);
+  await browser.evaluate(`${toggle}.click()`);
+  assert.equal(await browser.evaluate('document.documentElement.dataset.motion'), 'paused');
+  assert.equal(await browser.evaluate(`${toggle}.getAttribute('aria-pressed')`), 'true');
+  await browser.visit('/en/', { keepMotion: true });
+  assert.equal(await browser.evaluate('document.documentElement.dataset.motion'), 'paused');
+  await browser.waitFor(ready);
+  assert.equal(await browser.evaluate(`${toggle}.getAttribute('aria-pressed')`), 'true');
+  assert.match(await browser.evaluate(`${toggle}.textContent`), /Pause animations/);
+  await browser.evaluate(`${toggle}.click()`);
+  assert.equal(await browser.evaluate('sessionStorage.getItem("nosia-motion")'), null);
+});

@@ -21,6 +21,15 @@
     document.documentElement.classList.toggle('dark', dark);
   })();
 </script>
+<!-- Motion: decided before paint so CSS never flashes a state the scripts would undo. -->
+<script>
+  (function () {
+    var reduced = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var paused = false;
+    try { paused = sessionStorage.getItem('nosia-motion') === 'paused'; } catch (error) {}
+    document.documentElement.dataset.motion = reduced ? 'reduced' : paused ? 'paused' : 'full';
+  })();
+</script>
 
 <!-- Styles -->
 <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/style.css">
