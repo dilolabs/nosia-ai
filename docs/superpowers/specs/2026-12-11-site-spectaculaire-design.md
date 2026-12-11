@@ -205,6 +205,22 @@ Modules natifs dans `assets/js/scenes/`, chargés par `<script type="module" src
   - 404 bilingue avec `lang="en"`.
 - `bin/verify` (build et HTML-Proofer), build avec `--baseurl`, revue visuelle des captures Chromium (clair, sombre, mouvement réduit, mobile), consignée dans `docs/redesign-verification.md`.
 
+## Ajustements d’implémentation (12 décembre 2026)
+
+En rédigeant le plan, la lecture des 109 tests existants et du CSS a imposé ces précisions. Elles remplacent les passages correspondants ci-dessus.
+
+1. **La nuit est un bandeau CSS au-dessus de la toile**, pas une ambiance du shader. Le bandeau a une vraie couleur de fond, donc les tests de contraste calculent juste, et le repli est identique avec ou sans WebGL. La toile ne rend que les lumières de jour, avec une intensité variable. Le faisceau du chapitre nuit est fait de dégradés CSS.
+2. **Toutes les ancres existantes sont conservées** : les 26 `id` de chaque accueil, y compris `#story`, `#commitment-teaser`, `#comparisons-teaser` et `#demo`, et pas seulement 11. L’ordre des sections est déjà celui du parcours.
+3. **Typographie** : H1 du premier écran `clamp(2.5rem, 7vw, 5.75rem)` (au lieu d’un minimum de 3rem), pour tenir dans le premier écran d’un téléphone de 375 px. H1 des autres pages : `clamp(2.25rem, 5.5vw, 4.5rem)`. Display L, réservé aux titres de section de l’accueil : `clamp(2rem, 4.5vw, 3.75rem)`.
+4. **La capture réelle reste affichée** à la fin du chapitre produit (« Nosia, en vrai »), et pas seulement en lien.
+5. **La frise d’installation est verticale**, dans la colonne de gauche, avec la vidéo à droite. Les tests fixent cette disposition en deux colonnes.
+6. **Résolution de la toile** : 0,6 × la taille en px CSS (0,5 sous 768 px, 0,4 si les images sont lentes), et non 0,5 à 0,75 × DPR : un shader fbm en pleine définition Retina coûterait trop.
+7. **Le contrôle de pause** est placé dans le premier écran de chaque page (accueil, pages, 404), pas dans l’en-tête : à 320 px, l’en-tête n’a plus de place.
+8. **Cas d’usage** : une bulle de question illustrative avec badge au lieu d’une mini-fenêtre complète. Le contenu migre dans le front matter, rendu par un include commun.
+9. **Libellés de la démo** repris de l’application actuelle (`../nosia`, commit `1a14db9`) : « Bonjour », « Interrogez Nosia sur vos sources… », « Posez votre question… », « Nosia peut se tromper, vérifiez l’essentiel. », et leurs équivalents anglais.
+10. **Récit épinglé à partir de 1 000 px** ; en dessous, les chapitres sont empilés.
+11. **Engagement** : pas de surtitre (la liste exacte des paragraphes de l’article est testée). Le contrôle de pause précède le H1, et le fondu nuit → jour se fait sous le film.
+
 ## Risques et parades
 
 | Risque | Parade |
