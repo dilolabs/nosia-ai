@@ -204,3 +204,20 @@ test('the demo shows its final state at once when motion is reduced, paused or s
   assert.equal(await browser.evaluate(`${demo}.dataset.demoState`), 'done');
   assert.equal(await browser.evaluate(`${demo}.querySelector('[data-app]').dataset.state`), 'done');
 });
+
+test('cards follow the pointer and the keyboard with a soft spotlight', async () => {
+  await browser.visit('/', { width: 1280, height: 900 });
+  await browser.waitFor(ready);
+  assert.equal(await browser.evaluate('[...document.querySelectorAll("#features .use-card, #community .card, #documentation .card")].every(card => card.hasAttribute("data-spotlight"))'), true);
+  const point = await browser.evaluate(`(() => {
+    const card = document.querySelector('#features [data-spotlight]');
+    card.scrollIntoView({ block: 'center', behavior: 'instant' });
+    const box = card.getBoundingClientRect();
+    return { x: Math.round(box.left) + 40, y: Math.round(box.top) + 30 };
+  })()`);
+  await browser.cdp('Input.dispatchMouseEvent', { type: 'mouseMoved', x: point.x, y: point.y });
+  const spot = await browser.evaluate('(() => { const style = document.querySelector("#features [data-spotlight]").style; return [parseFloat(style.getPropertyValue("--x")), parseFloat(style.getPropertyValue("--y"))]; })()');
+  assert.ok(Math.abs(spot[0] - 40) <= 1 && Math.abs(spot[1] - 30) <= 1, JSON.stringify(spot));
+  await browser.evaluate('document.querySelector("#community .card").focus()');
+  assert.match(await browser.evaluate('document.querySelector("#community .card").style.getPropertyValue("--x")'), /px$/);
+});

@@ -9,7 +9,7 @@
     </header>
     <div class="grid use-grid">
       {% for feature in home.features %}
-      <article class="card use-card">
+      <article class="card use-card" data-spotlight>
         <span class="icon">{% include icon.html name=feature.icon %}</span>
         <h3>{{ feature.title }}</h3>
         <p>{{ feature.text }}</p>
