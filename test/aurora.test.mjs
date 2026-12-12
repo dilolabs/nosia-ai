@@ -171,3 +171,36 @@ test('the recreated app keeps the real product wording', async () => {
   const english = await browser.evaluate('document.querySelector(".home-hero [data-app]").textContent.replace(/\\s+/g, " ")');
   for (const label of ['Your workspace', 'Ask anything…', 'Nosia can make mistakes, check what matters.', 'Looking through your documents...', 'Assistant', '2 sources']) assert.ok(english.includes(label), label);
 });
+
+const demo = 'document.querySelector("[data-demo]")';
+
+test('the opening demo plays once, then offers a replay', async () => {
+  await browser.visit('/?demo-speed=8', { width: 1280, height: 900 });
+  await browser.waitFor(`${demo}.dataset.demoState === 'playing'`);
+  await browser.waitFor(`${demo}.dataset.demoState === 'done'`, { timeout: 8000 });
+  const done = await browser.evaluate(`(() => {
+    const app = ${demo}.querySelector('[data-app]');
+    return { state: app.dataset.state, replay: ${demo}.querySelector('[data-demo-replay]').hidden, answer: app.querySelector('[data-app-answer]').textContent.length > 40, sources: getComputedStyle(app.querySelector('.app-sources')).display };
+  })()`);
+  assert.deepEqual(done, { state: 'done', replay: false, answer: true, sources: 'block' });
+  await browser.evaluate(`${demo}.querySelector('[data-demo-replay]').click()`);
+  assert.equal(await browser.evaluate(`${demo}.dataset.demoState`), 'playing');
+  await browser.waitFor(`${demo}.dataset.demoState === 'done'`, { timeout: 8000 });
+});
+
+test('the demo shows its final state at once when motion is reduced, paused or scripts are off', async () => {
+  for (const options of [{ reduced: true }, { javascript: false }]) {
+    await browser.visit('/', options);
+    if (options.javascript !== false) await browser.waitFor(ready);
+    const state = await browser.evaluate(`(() => {
+      const app = ${demo}.querySelector('[data-app]');
+      return { state: app.dataset.state, answer: getComputedStyle(app.querySelector('.app-answer')).display, replay: ${demo}.querySelector('[data-demo-replay]').hidden };
+    })()`);
+    assert.deepEqual(state, { state: 'done', answer: 'block', replay: true }, JSON.stringify(options));
+  }
+  await browser.visit('/?demo-speed=4');
+  await browser.waitFor(`${demo}.dataset.demoState === 'playing'`);
+  await browser.evaluate('document.querySelector("[data-motion-toggle]").click()');
+  assert.equal(await browser.evaluate(`${demo}.dataset.demoState`), 'done');
+  assert.equal(await browser.evaluate(`${demo}.querySelector('[data-app]').dataset.state`), 'done');
+});

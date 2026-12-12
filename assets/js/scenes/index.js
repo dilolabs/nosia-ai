@@ -1,7 +1,9 @@
 // Progressive scenes of the Nosia public site. Each module returns early when its markup is absent.
 import { initMotion } from './motion.js';
+import { initDemo } from './demo.js';
 import { initAurora } from './aurora.js';
 
 initMotion();
+initDemo();
 initAurora();
 document.documentElement.dataset.scenes = 'ready';
