@@ -110,6 +110,7 @@ test('the aurora falls back to static light without WebGL, in reduced motion and
     assert.equal(await browser.evaluate(`getComputedStyle(${aurora}).display`), 'none', JSON.stringify(options));
   }
   await browser.visit('/', { javascript: false });
+  await browser.waitFor('document.readyState === "complete"');
   assert.equal(await browser.evaluate(`getComputedStyle(${aurora}).display`), 'none');
   assert.match(await browser.evaluate('getComputedStyle(document.querySelector(".home-hero")).backgroundImage'), /radial-gradient/);
 });
@@ -193,7 +194,7 @@ test('the opening demo plays once, then offers a replay', async () => {
 test('the demo shows its final state at once when motion is reduced, paused or scripts are off', async () => {
   for (const options of [{ reduced: true }, { javascript: false }]) {
     await browser.visit('/', options);
-    if (options.javascript !== false) await browser.waitFor(ready);
+    await browser.waitFor(options.javascript === false ? 'document.readyState === "complete"' : ready);
     const state = await browser.evaluate(`(() => {
       const app = ${demo}.querySelector('[data-app]');
       return { state: app.dataset.state, answer: getComputedStyle(app.querySelector('.app-answer')).display, replay: ${demo}.querySelector('[data-demo-replay]').hidden };
@@ -321,5 +322,18 @@ for (const [path, ids] of Object.entries(useCaseIds)) {
     await browser.waitFor(`document.querySelector('[data-toc] a[aria-current="location"]')?.getAttribute('href') === '#${ids[2]}'`);
     const page = await browser.evaluate('({ badges: document.querySelectorAll(".usecase-card .scenario-badge").length, hero: document.querySelector(".page-hero").dataset.scene, final: document.querySelector(".page-final").dataset.scene, pause: Boolean(document.querySelector(".page-hero [data-motion-toggle]")) })');
     assert.deepEqual(page, { badges: 5, hero: 'dawn', final: 'aurora', pause: true });
+  });
+}
+
+for (const [path, sentence] of [['/engagement/', 'Le droit de comprendre un système, de l’adapter et de pouvoir en changer.'], ['/en/commitment/', 'The right to understand a system, adapt it, and be able to switch to another.']]) {
+  test(`engagement ${path} opens at night and keeps its text intact`, async () => {
+    for (const theme of ['light', 'dark']) {
+      await browser.visit(path, { width: 1280, theme, reduced: true });
+      const night = await browser.evaluate(`(() => {
+        const title = document.querySelector('article.engagement h1');
+        return { background: getComputedStyle(title).backgroundColor, color: getComputedStyle(title).color, manifesto: document.querySelector('.engagement-manifesto')?.textContent, final: document.querySelector('.page-final')?.dataset.scene, pause: Boolean(document.querySelector('article.engagement > .page-tools [data-motion-toggle]')) };
+      })()`);
+      assert.deepEqual(night, { background: 'rgb(4, 6, 5)', color: 'rgb(241, 243, 237)', manifesto: sentence, final: 'aurora', pause: true }, theme);
+    }
   });
 }

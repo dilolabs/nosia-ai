@@ -10,7 +10,8 @@ schema: [BreadcrumbList]
 film: /assets/films/nosia-film-fr-1280x720.mp4
 ---
 
-<article class="container engagement" aria-labelledby="engagement-title">
+<article class="container engagement" data-scene="day" aria-labelledby="engagement-title">
+  <div class="page-tools">{% include pause-control.html %}</div>
   <h1 id="engagement-title">Pour une intelligence artificielle dont nous gardons la maîtrise</h1>
 
   {% include engagement-film.html %}
@@ -19,7 +20,7 @@ film: /assets/films/nosia-film-fr-1280x720.mp4
 
   <p>L’intelligence artificielle peut rendre ce patrimoine plus accessible. Elle peut aider à retrouver une information, comprendre un dossier, transmettre une compétence ou alléger une tâche répétitive. Mais son adoption pose une question essentielle : qui garde la maîtrise de ce que nous lui confions ?</p>
 
-  <p>Nous défendons le droit de choisir où nos données sont traitées, quels modèles nous utilisons et comment nos outils évoluent. Le droit de comprendre un système, de l’adapter et de pouvoir en changer.</p>
+  <p>Nous défendons le droit de choisir où nos données sont traitées, quels modèles nous utilisons et comment nos outils évoluent. <span class="engagement-manifesto">Le droit de comprendre un système, de l’adapter et de pouvoir en changer.</span></p>
 
   <p>C’est cette conviction qui anime Nosia.</p>
 
@@ -41,3 +42,5 @@ film: /assets/films/nosia-film-fr-1280x720.mp4
 
   <p><strong>Avec Nosia, nous voulons rendre cette liberté concrète.</strong></p>
 </article>
+
+{% include page-final.html %}

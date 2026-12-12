@@ -10,7 +10,8 @@ schema: [BreadcrumbList]
 film: /assets/films/nosia-film-en-1280x720.mp4
 ---
 
-<article class="container engagement" aria-labelledby="engagement-title">
+<article class="container engagement" data-scene="day" aria-labelledby="engagement-title">
+  <div class="page-tools">{% include pause-control.html %}</div>
   <h1 id="engagement-title">For artificial intelligence that remains under our control</h1>
 
   {% include engagement-film.html %}
@@ -19,7 +20,7 @@ film: /assets/films/nosia-film-en-1280x720.mp4
 
   <p>Artificial intelligence can make this knowledge more accessible. It can help people find information, make sense of a case, pass on a skill, or ease a repetitive task. But adopting it raises an essential question: who stays in control of what we entrust to it?</p>
 
-  <p>We defend the right to choose where our data is processed, which models we use, and how our tools evolve. The right to understand a system, adapt it, and be able to switch to another.</p>
+  <p>We defend the right to choose where our data is processed, which models we use, and how our tools evolve. <span class="engagement-manifesto">The right to understand a system, adapt it, and be able to switch to another.</span></p>
 
   <p>This conviction is what drives Nosia.</p>
 
@@ -41,3 +42,5 @@ film: /assets/films/nosia-film-en-1280x720.mp4
 
   <p><strong>With Nosia, we want to make this freedom a reality.</strong></p>
 </article>
+
+{% include page-final.html %}

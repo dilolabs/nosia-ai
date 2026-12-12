@@ -252,3 +252,18 @@ html[data-motion="full"] [data-words]:not(.is-complete) .word:not(.is-lit) { col
   .usecase-toc a { border-width: 0 0 0 2px; border-radius: 0; padding-left: 1rem; }
 }
 @media (max-width: 800px) { .usecase-body { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Engagement: opens at night under the film, reads in daylight ----------
+   border-image paints full-bleed bands without adding scrollable overflow. */
+.container.engagement { padding-top: 0; }
+.engagement > :is(.page-tools, h1) { background-color: var(--night); border-image: conic-gradient(var(--night) 0 0) fill 0 / / 0 100vmax; }
+.engagement > .page-tools { margin: 0; padding-top: clamp(2.5rem, 6vw, 5rem); }
+.engagement > .page-tools .motion-toggle { color: var(--night-muted); }
+.engagement > .page-tools .motion-toggle-icon { border-color: var(--night-muted); color: var(--night-ink); }
+.engagement > h1 { margin: 0; padding-block: 1.5rem 2.5rem; color: var(--night-ink); font-size: clamp(2.25rem, 5.5vw, 4.25rem); }
+.engagement > .engagement-film { margin: 0 0 1.5rem; padding-bottom: 6rem; background-color: var(--night); border-image: linear-gradient(var(--night) calc(100% - 4.5rem), var(--bg-app)) fill 0 / / 0 100vmax; }
+.engagement-film video { border-color: var(--night-line); box-shadow: 0 0 5rem rgb(74 222 128 / 18%), 0 2.5rem 5rem rgb(0 0 0 / 60%); }
+.engagement-film figcaption { color: var(--night-muted); }
+.engagement-film figcaption a { color: var(--glint); }
+.engagement p { font-size: 1.1875rem; line-height: 1.7; }
+.engagement-manifesto { display: block; margin-top: 1.5rem; color: var(--text-strong); font-size: clamp(1.75rem, 4vw, 2.75rem); font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
