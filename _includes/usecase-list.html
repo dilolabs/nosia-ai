@@ -1,0 +1,16 @@
+{%- comment -%} Renders page.usecases (front matter of cas-usage.md and en/use-cases.md). {%- endcomment -%}
+{%- assign t = site.data.translations[page.lang] -%}
+<div class="container usecase-layout" data-scene="day">
+  <nav class="usecase-toc" aria-label="{{ t.usecase_toc }}" data-toc>{% for item in page.usecases %}<a href="#{{ item.id }}">0{{ forloop.index }} · {{ item.short }}</a>{% endfor %}</nav>
+  <div class="usecase-list">
+    {% for item in page.usecases %}
+    <section id="{{ item.id }}" class="usecase-card" data-spotlight aria-labelledby="{{ item.id }}-title">
+      <p class="usecase-index">0{{ forloop.index }}</p>
+      <h2 id="{{ item.id }}-title">{{ item.title | escape }}</h2>
+      <div class="usecase-body"><p><strong>{{ t.usecase_need }}</strong> {{ item.need }}</p><p><strong>{{ t.usecase_solution }}</strong> {{ item.solution }}</p></div>
+      <div class="usecase-example"><span class="scenario-badge">{{ t.example_label }}</span><p class="usecase-bubble">{{ item.example }}</p></div>
+      <a href="{{ item.cta_url | relative_url }}" class="btn {% if item.cta_primary %}btn-primary{% else %}btn-secondary{% endif %}">{{ item.cta }}</a>
+    </section>
+    {% endfor %}
+  </div>
+</div>

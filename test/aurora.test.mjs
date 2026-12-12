@@ -304,3 +304,22 @@ test('the final call rises in an aurora behind frosted glass', async () => {
   assert.match(final.blur, /blur/);
   assert.equal(final.align, 'center');
 });
+
+const useCaseIds = {
+  '/cas-usage/': ['base-connaissances', 'assistant-support', 'outils-dev', 'integration-mcp', 'deploiement-souverain'],
+  '/en/use-cases/': ['knowledge-base', 'support-assistant', 'developer-tooling', 'mcp-integration', 'sovereign-deployment']
+};
+
+for (const [path, ids] of Object.entries(useCaseIds)) {
+  test(`use cases ${path} keep their anchors and a table of contents that follows reading`, async () => {
+    await browser.visit(path, { width: 1440, height: 900 });
+    await browser.waitFor(ready);
+    assert.deepEqual(await browser.evaluate('[...document.querySelectorAll(".usecase-card[id]")].map(card => card.id)'), ids);
+    assert.deepEqual(await browser.evaluate('[...document.querySelectorAll("[data-toc] a")].map(link => link.getAttribute("href"))'), ids.map(id => `#${id}`));
+    assert.equal(await browser.evaluate('getComputedStyle(document.querySelector("[data-toc]")).position'), 'sticky');
+    await browser.evaluate(`document.getElementById('${ids[2]}').scrollIntoView({ block: 'center', behavior: 'instant' })`);
+    await browser.waitFor(`document.querySelector('[data-toc] a[aria-current="location"]')?.getAttribute('href') === '#${ids[2]}'`);
+    const page = await browser.evaluate('({ badges: document.querySelectorAll(".usecase-card .scenario-badge").length, hero: document.querySelector(".page-hero").dataset.scene, final: document.querySelector(".page-final").dataset.scene, pause: Boolean(document.querySelector(".page-hero [data-motion-toggle]")) })');
+    assert.deepEqual(page, { badges: 5, hero: 'dawn', final: 'aurora', pause: true });
+  });
+}

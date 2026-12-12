@@ -222,3 +222,33 @@ html[data-motion="full"] [data-words]:not(.is-complete) .word:not(.is-lit) { col
 .final-section .final-panel h2 { max-width: 18ch; margin-inline: auto; font-size: var(--type-display-l); }
 .final-section .final-panel p { margin-inline: auto; }
 .final-section .final-actions { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: center; }
+
+/* ---------- Pages: a compact dawn band, then daylight for reading ---------- */
+.page-hero.hero { margin: 0; padding: clamp(3rem, 8vw, 6.5rem) 0 clamp(2.5rem, 6vw, 4.5rem); border-radius: 0; background-color: var(--bg-app); text-align: left; }
+.page-hero.hero .container { display: block; }
+.page-hero.hero .eyebrow { margin-bottom: 1.25rem; }
+.page-hero.hero h1 { max-width: 20ch; margin-bottom: 1.25rem; font-size: var(--type-page-title); }
+.page-hero.hero .subtitle { max-width: 62ch; margin: 0; color: var(--text-body); font-size: 1.1875rem; line-height: 1.6; }
+.page-tools { margin-top: 1.5rem; }
+
+/* ---------- Use cases ---------- */
+.usecase-layout { display: grid; gap: 2rem; padding-block: 1rem var(--site-section); }
+.usecase-toc { display: flex; flex-wrap: wrap; gap: .5rem; }
+.usecase-toc a { display: inline-flex; align-items: center; min-height: 44px; padding: .5rem .875rem; border: 1px solid var(--site-line); border-radius: 999px; color: var(--text-body); font-size: .875rem; font-weight: 600; text-decoration: none; }
+.usecase-toc a[aria-current="location"] { border-color: var(--site-brand); background-color: var(--site-tint); color: var(--site-brand); }
+.usecase-list { display: grid; gap: 1.5rem; }
+.usecase-card { padding: clamp(1.5rem, 4vw, 2.75rem); border: 1px solid var(--site-line); border-radius: var(--site-radius-panel); background-color: var(--site-surface); box-shadow: var(--site-shadow-soft); }
+.usecase-index { color: var(--site-brand); font-size: .8125rem; font-weight: 800; letter-spacing: .14em; }
+.usecase-card h2 { max-width: 26ch; margin-top: .5rem; font-size: clamp(1.625rem, 3vw, 2.25rem); }
+.usecase-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem 2.5rem; margin-top: 1.5rem; }
+.usecase-body p { color: var(--text-body); font-size: 1.0625rem; line-height: 1.65; }
+.usecase-body strong { display: block; margin-bottom: .375rem; color: var(--text-strong); font-size: .75rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.usecase-example { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 1.5rem; }
+.usecase-bubble { padding: .75rem 1rem; border: 1px solid #3d5541; border-radius: 1.15rem 1.15rem .35rem 1.15rem; background-color: #2c3a2e; color: var(--app-ink); font-size: .9375rem; }
+.usecase-card .btn { margin-top: 1.75rem; }
+@media (min-width: 1000px) {
+  .usecase-layout { grid-template-columns: 15rem minmax(0, 1fr); align-items: start; gap: 3rem; }
+  .usecase-toc { position: sticky; top: 7.5rem; flex-direction: column; flex-wrap: nowrap; }
+  .usecase-toc a { border-width: 0 0 0 2px; border-radius: 0; padding-left: 1rem; }
+}
+@media (max-width: 800px) { .usecase-body { grid-template-columns: minmax(0, 1fr); } }

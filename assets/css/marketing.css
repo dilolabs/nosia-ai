@@ -250,9 +250,6 @@ section { padding-block: var(--site-section); }
 .final-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; flex: none; font-size: .9375rem; }
 
 /* Every existing page inherits the same shell and reading rhythm. */
-.hero:not(.home-hero) { background: var(--site-soft); margin: 2rem var(--site-gutter) 0; border-radius: var(--site-radius-panel); padding: clamp(2rem, 5vw, 4rem) 0; }
-.hero h1 { max-width: 25ch; font-size: clamp(2.125rem, 4.5vw, 4rem); }
-.hero .subtitle { max-width: 70ch; font-size: 1.0625rem; line-height: 1.7; }
 body:not(.page-home) .description { padding-block: 3rem; }
 body:not(.page-home) .description .container { align-items: flex-start; text-align: left; max-width: 62rem; }
 body:not(.page-home) .description h2 { max-width: 28ch; margin-bottom: 1.25rem; }
@@ -344,7 +341,7 @@ main > :is(section, article) { position: static; }
 .motion-toggle svg { width: 18px; height: 18px; }
 .motion-toggle .icon-play, .motion-toggle[aria-pressed="true"] .icon-pause { display: none; }
 .motion-toggle[aria-pressed="true"] .icon-play { display: block; }
-[data-spotlight], a.card[data-spotlight]:hover { background-image: radial-gradient(16rem circle at var(--x, 30%) var(--y, 20%), var(--spotlight), transparent 70%); }
+[data-spotlight]:is(:hover, :focus-within) { background-image: radial-gradient(16rem circle at var(--x, 30%) var(--y, 20%), var(--spotlight), transparent 70%); }
 a.card[data-spotlight]:hover { background-color: var(--site-surface); }
 html[data-motion="full"] [data-spotlight] { transition: transform var(--motion-component) var(--ease-out), box-shadow var(--motion-component) var(--ease-out); }
 html[data-motion="full"] [data-spotlight]:is(:hover, :focus-within) { transform: translateY(-4px); box-shadow: 0 0 0 3px var(--green-200), 0 1.5rem 2.5rem -1rem rgb(22 101 52 / 35%); }
