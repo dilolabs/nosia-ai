@@ -34,16 +34,16 @@ faq:
     a: "Use GitHub Discussions for questions, Issues for problems and the repository documentation for configuration. Dilolabs, the company developing Nosia, also offers support: dilolabs.fr/contact."
 ---
 
-<section class="hero">
-  <div class="container">
-    <h1>Frequently Asked Questions</h1>
-    <p class="subtitle">Everything you need to know about Nosia — the open-source, self-hosted AI platform.</p>
-  </div>
-</section>
-
-<section id="faq" class="features">
-  <div class="container">
-    <div class="faq-list">
+<section class="hero page-hero faq-page" data-scene="dawn">
+  <div class="container faq-page-layout">
+    <div class="faq-aside">
+      <p class="eyebrow eyebrow-rule">FAQ</p>
+      <h1>Frequently Asked Questions</h1>
+      <p class="subtitle">Everything you need to know about Nosia — the open-source, self-hosted AI platform.</p>
+      <a class="text-link" href="https://dilolabs.fr/contact">{{ site.data.product[page.lang].contact }} {% include icon.html name="arrow" %}</a>
+      <div class="page-tools">{% include pause-control.html %}</div>
+    </div>
+    <div id="faq" class="faq-list">
       {% for item in page.faq %}
       <details class="faq-item">
         <summary><h2>{{ item.q }}</h2></summary>
@@ -53,3 +53,5 @@ faq:
     </div>
   </div>
 </section>
+
+{% include page-final.html %}

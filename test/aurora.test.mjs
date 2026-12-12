@@ -337,3 +337,17 @@ for (const [path, sentence] of [['/engagement/', 'Le droit de comprendre un syst
     }
   });
 }
+
+for (const path of ['/faq/', '/en/faq/']) {
+  test(`FAQ ${path} pins its title beside the questions on wide screens`, async () => {
+    await browser.visit(path, { width: 1440, height: 900, reduced: true });
+    const layout = await browser.evaluate(`(() => {
+      const aside = document.querySelector('.faq-aside');
+      const list = document.querySelector('#faq');
+      return { beside: list.getBoundingClientRect().left > aside.getBoundingClientRect().right, sticky: getComputedStyle(aside).position, items: list.querySelectorAll('.faq-item').length, contact: Boolean(aside.querySelector('a[href="https://dilolabs.fr/contact"]')), final: document.querySelector('.page-final')?.dataset.scene };
+    })()`);
+    assert.deepEqual(layout, { beside: true, sticky: 'sticky', items: 12, contact: true, final: 'aurora' });
+    await browser.visit(path, { width: 375, reduced: true });
+    assert.equal(await browser.evaluate('document.querySelector("#faq").getBoundingClientRect().top >= document.querySelector(".faq-aside").getBoundingClientRect().bottom'), true);
+  });
+}

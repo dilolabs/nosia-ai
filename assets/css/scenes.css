@@ -267,3 +267,21 @@ html[data-motion="full"] [data-words]:not(.is-complete) .word:not(.is-lit) { col
 .engagement-film figcaption a { color: var(--glint); }
 .engagement p { font-size: 1.1875rem; line-height: 1.7; }
 .engagement-manifesto { display: block; margin-top: 1.5rem; color: var(--text-strong); font-size: clamp(1.75rem, 4vw, 2.75rem); font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
+
+/* ---------- FAQ page ---------- */
+.faq-page .faq-list { margin-top: 2.5rem; }
+.faq-aside .text-link { margin-top: 1.5rem; }
+.faq-item[open] { border-color: var(--green-300); box-shadow: 0 1.125rem 1.875rem -1.125rem rgb(22 101 52 / 35%); }
+@media (min-width: 1000px) {
+  .page-hero.hero .faq-page-layout { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; gap: 4rem; }
+  .faq-aside { position: sticky; top: 7.5rem; }
+  .faq-page .faq-list { margin-top: 0; }
+}
+
+/* Disclosures grow smoothly where the browser can animate to auto; instantly elsewhere and in reduced motion.
+   Only the height moves: content becomes visible and focusable as soon as a disclosure opens. */
+@supports (interpolate-size: allow-keywords) {
+  :root { interpolate-size: allow-keywords; }
+  :is(.faq-item, .technical-details, .other-installations)::details-content { block-size: 0; overflow-y: clip; transition: block-size var(--motion-component) var(--ease-out); }
+  :is(.faq-item, .technical-details, .other-installations)[open]::details-content { block-size: auto; }
+}
