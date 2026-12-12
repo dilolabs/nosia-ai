@@ -2,6 +2,14 @@
 
 Référence du site vitrine, 7 novembre 2026. Implémentation : `assets/css/marketing.css`. Ce document complète les tokens historiques de `style.css` et les spécifications de novembre ; il ne les écrase pas et ne redessine pas l’application.
 
+> **Mise à jour « Aurore », 12 décembre 2026.** La spécification `docs/superpowers/specs/2026-12-11-site-spectaculaire-design.md` lève trois règles de novembre :
+>
+> - « pas d’animation d’entrée, de parallaxe ni de fond animé » ;
+> - « pas d’ombre interne ni de glow » (le halo est autorisé dans la nuit et sur le CTA nocturne) ;
+> - « captures uniquement » (une démo recréée, étiquetée « Scénario illustratif », est autorisée ; la capture réelle reste affichée à la fin du chapitre produit).
+>
+> Elle ajoute les tokens `--aurora-*`, `--night-*`, `--app-*`, `--type-*` et `--ease-*` (`assets/css/marketing.css`), la lumière statique et les scènes (`assets/css/scenes.css`), ainsi que les modules `assets/js/scenes/`. Le papier sombre passe à `#0c110d`. Les sections de `main` ne sont plus positionnées, pour que leurs fonds restent sous la toile WebGL. Tout le reste de ce document reste valable.
+
 ## Audit : observation, code et proposition
 
 | Source | Constat vérifié | Conséquence |

@@ -57,3 +57,37 @@ Références visuelles Dilolabs : `/tmp/opencode/dilolabs-current-1440.png`, `/t
 - Pas d’audit exhaustif des services externes ni de leurs politiques. Les chemins GitHub de documentation/contribution et le contact Dilolabs ont été consultés ; la disponibilité future des liens n’est pas garantie.
 - Un lancement initial de prévisualisation a rencontré une collision entre deux builds écrivant simultanément `_site`. Cause identifiée, construction séquentielle puis serveur `--skip-initial-build --no-watch` ; aucune modification de dépendance nécessaire.
 - Le choix d’un hébergement, d’un modèle, d’un service documentaire ou d’un serveur MCP exige une analyse de flux et des droits adaptée à l’organisation. Le site n’en déduit ni conformité, ni confidentialité absolue, ni coût garanti.
+
+## Aurore — recette du 12 décembre 2026
+
+Branche `aurore` (worktree `.worktrees/aurore`), plan `docs/superpowers/plans/2026-12-12-site-aurore.md`. Site vitrine uniquement ; l’application Nosia n’a pas été modifiée ni exécutée. Aucun push ni déploiement.
+
+### Résultats observés
+
+| Contrôle | Résultat |
+| --- | --- |
+| État de départ | 109/109 tests réussis avant intervention. |
+| `bin/verify` | Build et HTML-Proofer réussis : 14 fichiers, 47 liens internes, ancres vérifiées dans 13 fichiers. Liens externes non couverts. |
+| `node --test test/*.test.mjs` | 144 tests, 144 réussis, 0 échec, 0 ignoré : les 109 existants et 35 nouveaux dans `test/aurora.test.mjs`. Trois exécutions consécutives de la suite complète, stables. |
+| Tests existants modifiés | Deux assertions de `test/redesign.test.mjs` seulement : capture du premier écran remplacée par la démo étiquetée, trois annotations produit remplacées par quatre chapitres. Les autres tests passent sans changement. |
+| Sous-chemin | Build `--baseurl /preview` : aucune URL `href`, `src`, `poster` ou `srcset` non préfixée ; module `/preview/assets/js/scenes/index.js` ; URL CSS du logo de la fenêtre recréée relative (`../images/nosia-logo.png`). |
+| Budgets | JS `assets/js/scenes/` : 18 766 octets (budget de 61 440). CSS total : 90 288 octets (budget de 93 258), après retrait de 4 310 octets de règles `developer-*`/`terminal-*` mortes. |
+| LCP / CLS (Chromium headless, 1 440 × 900) | LCP = `span.hero-line` du H1 : 128 ms (FR), 72 ms (EN). CLS mesuré : 0,0020 (FR), 0,0019 (EN). Le CLS n’est pas strictement nul, comme le visait la spec, mais il reste très inférieur au seuil de 0,1. |
+| Replis | Testés : sans JS (démo finale, contrôle de pause masqué, lumière statique), sans WebGL (`getContext` neutralisé), mouvement réduit (pas de toile, démo finale, récit empilé, mots du manifeste affichés), pause (toile figée, démo terminée), persistance de la pause entre pages. |
+| Captures | 104 captures des suites existantes (`NOSIA_SCREENSHOTS`) et une revue dédiée par page : accueil FR/EN de 320 à 1 440 px, clair et sombre, paysage 812 × 375 ; chapitre nuit ; fonctionnement ; installation ; manifeste ; appel final ; cas d’usage ; engagement ; FAQ ; comparaisons (dont 320 px avec colonne figée) ; 404. |
+
+### Écarts trouvés pendant la revue visuelle et corrigés
+
+- **Toile masquée par les sections.** `style.css` positionne toute `section`, ce qui peignait leurs fonds opaques au-dessus de la toile (z-index 0), premier écran compris. Les sections de `main` sont désormais `position: static` ; un test le garde.
+- **Contraste en sombre.** Le voile vert vif passait sous la légende de la démo et la mention de confidentialité. Le shader accepte maintenant trois zones protégées (`data-aurora-safe`) : texte du premier écran, légende, mention.
+- **Nuit en clair.** L’animation de respiration appliquée à toute la bande la rendait à 80 % d’opacité (gris sur les côtés). Bande opaque pleine largeur ; la respiration ne s’applique plus qu’au halo de la fenêtre épinglée.
+- **Fils du schéma tronqués.** `vector-effect: non-scaling-stroke` mesure les tirets en pixels écran, donc `pathLength` ne couvrait plus tout le tracé. Retiré des fils et du soulignement.
+- **Disclosures animées.** La transition de `content-visibility` gardait le contenu masqué juste après l’ouverture (commandes non focalisables). Seule la hauteur s’anime désormais.
+- **Divers.** Spécificités écrasées (grilles FAQ et 404), espaces perdus entre les mots du manifeste (Liquid ignore les blocs ne contenant que des espaces), projecteur des cartes allumé en permanence, colonne figée des tableaux laissant voir le texte défiler sur sa gauche, H1 qui débordait à 92 px (plafonné à 84 px).
+- **LCP.** La révélation du titre partait de l’opacité 0, ce qui exclut le H1 des candidats LCP. Elle part maintenant de 0,06.
+
+### Limites
+
+- Les captures pleine fenêtre de Chromium headless (SwiftShader) montrent une bande noire en bas de page dès qu’une page avec la toile WebGL défile. Une lecture directe du tampon WebGL (`readPixels` avec `preserveDrawingBuffer`) montre des pixels corrects sur ces lignes : il s’agit d’un artefact de composition de la capture, pas d’un défaut de rendu. Non vérifié sur un navigateur avec GPU réel.
+- Pas de Safari, Firefox, appareil mobile réel ni lecteur d’écran matériel. Les performances GPU réelles (30 images/s, bascule en repli après des images lentes répétées) ne sont pas mesurées sur matériel modeste.
+- La démo recréée reprend les libellés de `../nosia` au commit `1a14db9` ; elle devra être revue si l’interface change notablement.
