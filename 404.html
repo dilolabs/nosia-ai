@@ -1,15 +1,29 @@
 ---
 layout: default
-lang: en
+lang: fr
 permalink: /404.html
-title: Page not found
-seo_description: "Page not found — find your way back to Nosia."
+title: Page introuvable
+seo_description: "Page introuvable — retrouvez votre chemin vers Nosia. Page not found — find your way back to Nosia."
 ---
-<section class="hero">
-  <div class="container">
-    <p class="eyebrow">404</p>
-    <h1>Let’s find your way back.</h1>
-    <p class="subtitle">This page doesn’t exist or has moved. The product, installation guide and documentation are still here.</p>
-    <a href="{{ '/en/' | relative_url }}" class="btn btn-primary">Back to Nosia {% include icon.html name="arrow" %}</a>
+<section class="hero page-hero error-hero" data-scene="aurora">
+  <div class="container error-layout">
+    <div class="error-copy">
+      <p class="eyebrow eyebrow-rule">Erreur 404</p>
+      <h1>Cette page s’est envolée.</h1>
+      <p class="error-en" lang="en">This page has drifted away.</p>
+      <p class="subtitle">Le produit, le guide d’installation et la documentation sont toujours là.</p>
+      <p class="subtitle" lang="en">The product, installation guide and documentation are still here.</p>
+      <div class="error-actions">
+        <a href="{{ '/' | relative_url }}" class="btn btn-primary">Retour à l’accueil {% include icon.html name="arrow" %}</a>
+        <a href="{{ '/en/' | relative_url }}" class="text-link" lang="en">Back to Nosia in English {% include icon.html name="arrow" %}</a>
+      </div>
+      <div class="page-tools">{% include pause-control.html %}</div>
+    </div>
+    <div class="error-scene" aria-hidden="true">
+      <div class="error-doc error-doc-1">Compte rendu — 12 nov.<i></i><i></i></div>
+      <div class="error-doc error-doc-2">procedure-retours.pdf<i></i><i></i></div>
+      <div class="error-doc error-doc-missing error-doc-3">/cette-page<i></i></div>
+      <div class="error-doc error-doc-4">guide-accueil.md<i></i></div>
+    </div>
   </div>
 </section>

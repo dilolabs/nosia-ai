@@ -365,3 +365,17 @@ for (const [path, title] of [['/nosia-vs-openai/', 'Nosia vs OpenAI / ChatGPT'],
     assert.equal(await browser.evaluate('getComputedStyle(document.querySelector(".comparison-table tbody th[scope=row]")).position'), 'sticky');
   });
 }
+
+test('the 404 page speaks French first and English second', async () => {
+  await browser.visit('/404.html', { reduced: true });
+  const page = await browser.evaluate(`({
+    lang: document.documentElement.lang,
+    title: document.querySelector('h1').textContent,
+    headings: document.querySelectorAll('h1').length,
+    english: [...document.querySelectorAll('main [lang="en"]')].map(node => node.textContent.trim()).filter(Boolean).length,
+    links: [...document.querySelectorAll('.error-actions a')].map(link => link.getAttribute('href')),
+    scene: document.querySelector('.error-hero').dataset.scene,
+    documents: document.querySelectorAll('.error-scene .error-doc').length
+  })`);
+  assert.deepEqual(page, { lang: 'fr', title: 'Cette page s’est envolée.', headings: 1, english: 3, links: ['/', '/en/'], scene: 'aurora', documents: 4 });
+});
