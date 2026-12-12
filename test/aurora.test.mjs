@@ -98,6 +98,8 @@ test('one aurora canvas runs under the content and stays out of the accessibilit
     return { count: document.querySelectorAll('canvas').length, hidden: node.getAttribute('aria-hidden'), position: style.position, layer: style.zIndex, events: style.pointerEvents, content: getComputedStyle(document.querySelector('main .container')).zIndex, scene: node.dataset.scene };
   })()`);
   assert.deepEqual(canvas, { count: 1, hidden: 'true', position: 'fixed', layer: '0', events: 'none', content: '1', scene: 'dawn' });
+  // Positioned sections would paint their opaque backgrounds over the canvas.
+  assert.deepEqual(await browser.evaluate('[...document.querySelectorAll("main > section")].filter(section => getComputedStyle(section).position !== "static").map(section => section.id || section.className)'), []);
   await browser.waitFor(`Number(${aurora}.dataset.frames) > 3`);
 });
 
@@ -284,4 +286,21 @@ test('the manifesto lights its words while scrolling and reads fully otherwise',
   await browser.visit('/', { reduced: true });
   await browser.waitFor(ready);
   assert.equal(await browser.evaluate('document.querySelector("[data-words]").classList.contains("is-complete")'), true);
+});
+
+const homeIds = ['primary-nav', 'main-content', 'home-title', 'hero-requirements', 'features', 'uses-title', 'use-cases-teaser', 'product', 'product-title', 'fonctionnement', 'how-title', 'quickstart', 'mac-preflight-title', 'install-requirements', 'other-installations', 'install-unix', 'install-windows', 'description', 'ownership-title', 'story', 'commitment-teaser', 'community', 'documentation', 'comparisons-teaser', 'demo', 'faq', 'faq-title', 'next-step', 'next-title'];
+
+test('every public anchor and id of both homes survives the redesign', async () => {
+  for (const path of ['/', '/en/']) {
+    await browser.visit(path, { javascript: false });
+    assert.deepEqual(await browser.evaluate(`${JSON.stringify(homeIds)}.filter(id => !document.getElementById(id))`), [], path);
+  }
+});
+
+test('the final call rises in an aurora behind frosted glass', async () => {
+  await browser.visit('/', { reduced: true });
+  const final = await browser.evaluate('({ scene: document.querySelector("#next-step").dataset.scene, blur: getComputedStyle(document.querySelector("#next-step .final-panel")).backdropFilter, align: getComputedStyle(document.querySelector("#next-step .final-panel")).textAlign })');
+  assert.equal(final.scene, 'aurora');
+  assert.match(final.blur, /blur/);
+  assert.equal(final.align, 'center');
 });

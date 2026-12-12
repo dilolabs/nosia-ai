@@ -331,6 +331,8 @@ body:not(.page-home) .features { padding-block: 3rem; }
 .aurora-canvas:not([data-state]), .aurora-canvas[data-state="fallback"] { display: none; }
 main { overflow-x: clip; }
 main .container, .footer { position: relative; z-index: 1; }
+/* style.css positions every section, which would paint their backgrounds over the canvas. */
+main > :is(section, article) { position: static; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .eyebrow-rule { display: inline-flex; align-items: center; gap: .625rem; }
 .eyebrow-rule::before { content: ""; flex: none; width: 1.75rem; height: 1.5px; background: currentColor; }

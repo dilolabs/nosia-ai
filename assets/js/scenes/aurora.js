@@ -6,9 +6,10 @@ const FRAME_MS = 1000 / 30;
 const SLOW_MS = 50;
 const SLOW_LIMIT = 45;
 const OUTSIDE = [2, 2, 2, 2];
+const SAFE_SLOTS = 3;
 const VERTEX = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
 const FRAGMENT = `precision mediump float;
-uniform vec2 uRes;uniform float uTime;uniform vec2 uPointer;uniform float uGlow;uniform float uDark;uniform float uWide;uniform vec4 uSafe;uniform vec3 uSpot;
+uniform vec2 uRes;uniform float uTime;uniform vec2 uPointer;uniform float uGlow;uniform float uDark;uniform float uWide;uniform vec4 uSafe[3];uniform vec3 uSpot;
 float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),u.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),u.x),u.y);}
 float fbm(vec2 p){float v=0.,a=.5;mat2 m=mat2(1.6,1.2,-1.2,1.6);for(int i=0;i<5;i++){v+=a*noise(p);p=m*p;a*=.5;}return v;}
@@ -19,7 +20,7 @@ void main(){
   vec2 r=vec2(fbm(p+3.*q+vec2(1.7,9.2)+t*1.6+uPointer*.2),fbm(p+3.*q+vec2(8.3,2.8)-t));
   float f=fbm(p+2.6*r);
   float mask=(smoothstep(.3,.85,uv.x)*1.1+.15*smoothstep(.5,0.,uv.y))*uGlow*mix(.35,1.,uWide);
-  mask*=1.-.8*box(uv,uSafe);
+  for(int i=0;i<3;i++)mask*=1.-.8*box(uv,uSafe[i]);
   vec3 base=mix(vec3(.973,.969,.953),vec3(.047,.067,.051),uDark);
   vec3 mint=mix(vec3(.863,.937,.847),vec3(.078,.325,.176),uDark);
   vec3 leaf=mix(vec3(.62,.902,.682),vec3(.086,.396,.204),uDark);
@@ -67,7 +68,8 @@ export function initAurora() {
 
   const root = document.documentElement;
   const scenes = [...document.querySelectorAll('[data-scene]')];
-  const safe = document.querySelector('[data-aurora-safe]');
+  // Up to three text blocks keep the light low beneath them.
+  const safes = [...document.querySelectorAll('[data-aurora-safe]')].slice(0, SAFE_SLOTS);
   const pointer = [0, 0];
   const pointerTarget = [0, 0];
   const spot = [0, 0, 0];
@@ -109,11 +111,14 @@ export function initAurora() {
     return total ? weighted / total : GLOW.day;
   }
 
-  function safeRect() {
-    if (!safe) return OUTSIDE;
-    const box = safe.getBoundingClientRect();
-    if (box.bottom <= 0 || box.top >= innerHeight) return OUTSIDE;
-    return [box.left / innerWidth, 1 - box.bottom / innerHeight, box.right / innerWidth, 1 - box.top / innerHeight];
+  function safeRects() {
+    const rects = [];
+    for (let index = 0; index < SAFE_SLOTS; index += 1) {
+      const box = safes[index] && safes[index].getBoundingClientRect();
+      if (!box || box.bottom <= 0 || box.top >= innerHeight) rects.push(...OUTSIDE);
+      else rects.push(box.left / innerWidth, 1 - box.bottom / innerHeight, box.right / innerWidth, 1 - box.top / innerHeight);
+    }
+    return rects;
   }
 
   function draw(now) {
@@ -123,7 +128,7 @@ export function initAurora() {
     gl.uniform1f(uniforms.glow, glow);
     gl.uniform1f(uniforms.dark, dark);
     gl.uniform1f(uniforms.wide, Math.min(1, Math.max(0, (innerWidth - 700) / 400)));
-    gl.uniform4fv(uniforms.safe, safeRect());
+    gl.uniform4fv(uniforms.safe, safeRects());
     gl.uniform3fv(uniforms.spot, spot);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     frames += 1;
@@ -184,7 +189,7 @@ export function initAurora() {
     gl.enableVertexAttribArray(position);
     gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
     const location = name => gl.getUniformLocation(program, name);
-    uniforms = { res: location('uRes'), time: location('uTime'), pointer: location('uPointer'), glow: location('uGlow'), dark: location('uDark'), wide: location('uWide'), safe: location('uSafe'), spot: location('uSpot') };
+    uniforms = { res: location('uRes'), time: location('uTime'), pointer: location('uPointer'), glow: location('uGlow'), dark: location('uDark'), wide: location('uWide'), safe: location('uSafe[0]'), spot: location('uSpot') };
     resize();
     glow = sceneTarget();
     if (motionState().still) {
