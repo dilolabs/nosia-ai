@@ -100,7 +100,8 @@ html[data-motion="full"] .hero-stage .nosia-app:not([data-demo-ready]) .app-plac
 .hero-byline a { color: var(--text-strong); font-weight: 600; }
 html[data-motion="full"] .home-hero :is(.hero-line, .hero-accent) { animation: hero-rise var(--motion-reveal) var(--ease-out) both; animation-delay: calc(var(--i, 0) * 110ms); }
 html[data-motion="full"] .hero-underline path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: hero-draw var(--motion-scene) var(--ease-in-out) .8s forwards; }
-@keyframes hero-rise { from { opacity: 0; transform: translateY(.45em); } }
+/* Starts barely visible rather than at opacity 0, so the H1 still counts as the Largest Contentful Paint at first render. */
+@keyframes hero-rise { from { opacity: .06; transform: translateY(.45em); } }
 @keyframes hero-draw { to { stroke-dashoffset: 0; } }
 
 .hero-stage { position: relative; margin: 0; }
