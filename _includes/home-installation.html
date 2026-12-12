@@ -5,7 +5,7 @@
     <header class="section-heading"><p class="eyebrow">{{ product.install_eyebrow }}</p><div><h2>{{ home.install_title }}</h2><p>{{ home.install_intro }}</p></div></header>
     <div class="mac-installation">
       <div>
-        <ol class="mac-steps">{% for step in home.steps %}<li>{{ step }}</li>{% endfor %}</ol>
+        <ol class="mac-steps" data-reveal>{% for step in home.steps %}<li style="--i: {{ forloop.index0 }}">{{ step }}</li>{% endfor %}</ol>
         <a class="btn btn-primary mac-download" href="{{ macos.download_url }}" aria-describedby="install-requirements">{{ home.download }} · v{{ macos.version }}</a>
       </div>
       <figure class="mac-video">

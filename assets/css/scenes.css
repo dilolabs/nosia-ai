@@ -197,3 +197,14 @@ html[data-motion="full"] .how-diagram:not(.is-revealed) .how-wires path { stroke
   .how-node:nth-child(3) { grid-column: 2; grid-row: 2; }
   .how-node:nth-child(4) { grid-column: 3; grid-row: 1 / 3; }
 }
+
+/* ---------- Installation: one Mac card, a vertical frieze, the tutorial beside it ---------- */
+.home-installation .mac-installation { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: clamp(2rem, 4vw, 3.5rem); padding: clamp(1.25rem, 3.5vw, 3rem); border: 1px solid var(--site-line); border-radius: var(--site-radius-panel); background-color: var(--site-surface); background-image: linear-gradient(120deg, transparent 55%, var(--site-tint)); box-shadow: var(--site-shadow-raised); }
+.home-installation .mac-steps { position: relative; display: grid; gap: 1.25rem; margin: 0 0 2rem; padding: 0; list-style: none; counter-reset: mac-step; }
+.home-installation .mac-steps::before, .home-installation .mac-steps::after { content: ""; position: absolute; top: 1rem; bottom: 1rem; left: 1rem; width: 2px; background: var(--site-line); }
+.home-installation .mac-steps::after { background: var(--aurora-stroke); transform-origin: top; transition: transform var(--motion-scene) var(--ease-in-out); }
+html[data-motion="full"] .home-installation .mac-steps:not(.is-revealed)::after { transform: scaleY(0); }
+.home-installation .mac-steps li { position: relative; min-height: 2.125rem; margin: 0; padding: .3rem 0 0 3rem; line-height: 1.6; counter-increment: mac-step; }
+.home-installation .mac-steps li::before { content: counter(mac-step); position: absolute; z-index: 1; top: 0; left: 0; display: grid; place-items: center; width: 2.125rem; height: 2.125rem; border-radius: .625rem; background: var(--site-brand); color: var(--text-on-accent); font-size: .8125rem; font-weight: 800; transition: background-color var(--motion-component) var(--ease-out), color var(--motion-component) var(--ease-out); transition-delay: calc(var(--i, 0) * 180ms); }
+html[data-motion="full"] .home-installation .mac-steps:not(.is-revealed) li::before { background: var(--site-tint); color: var(--site-brand); }
+@media (max-width: 800px) { .home-installation .mac-installation { grid-template-columns: minmax(0, 1fr); } }

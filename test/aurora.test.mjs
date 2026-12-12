@@ -260,3 +260,13 @@ test('how it works draws its wires once and keeps them visible without motion', 
   const diagram = await browser.evaluate('({ offset: getComputedStyle(document.querySelector(".how-wires path")).strokeDashoffset, hidden: document.querySelector(".how-wires").getAttribute("aria-hidden"), nodes: document.querySelectorAll("#fonctionnement .how-grid > li").length })');
   assert.deepEqual(diagram, { offset: '0px', hidden: 'true', nodes: 4 });
 });
+
+test('the Mac frieze fills once it is read', async () => {
+  await browser.visit('/', { width: 1280, height: 900 });
+  await browser.waitFor(ready);
+  assert.equal(await browser.evaluate('document.querySelector(".mac-steps").classList.contains("is-revealed")'), false);
+  assert.deepEqual(await browser.evaluate('[...document.querySelectorAll(".mac-steps li")].map(item => item.style.getPropertyValue("--i").trim())'), ['0', '1', '2', '3', '4']);
+  await browser.evaluate('document.querySelector(".mac-steps").scrollIntoView({ block: "center", behavior: "instant" })');
+  await browser.waitFor('document.querySelector(".mac-steps").classList.contains("is-revealed")');
+  assert.equal(await browser.evaluate('getComputedStyle(document.querySelector(".mac-steps li"), "::before").content'), 'counter(mac-step)');
+});

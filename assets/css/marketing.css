@@ -185,10 +185,6 @@ section { padding-block: var(--site-section); }
 /* Installation: native first, explicit prerequisites, selectable code. */
 .home-installation .section-heading h2 { text-align: left; }
 .home-installation .eyebrow { color: var(--site-brand); }
-.mac-installation { gap: 3rem; }
-.mac-steps { padding-left: 1.5rem; counter-reset: none; }
-.mac-steps li { padding-left: .75rem; margin-bottom: 1.25rem; }
-.mac-steps li::marker { color: var(--site-brand); font-weight: 700; }
 .mac-video video { border-radius: var(--site-radius-frame); border-color: var(--site-line); }
 .mac-video figcaption { font-size: .8125rem; }
 .mac-preflight { border-radius: var(--site-radius-card); background: var(--site-surface); border-color: var(--site-line); padding: 1.5rem 2rem; }
