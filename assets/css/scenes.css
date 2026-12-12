@@ -87,7 +87,7 @@ html[data-motion="full"] .hero-stage .nosia-app:not([data-demo-ready]) .app-plac
 .home-hero .hero-accent { position: relative; display: inline-block; margin-top: .45em; color: var(--site-brand); font-size: var(--type-accent); font-weight: 600; letter-spacing: -.03em; line-height: 1.1; }
 .hero-underline { position: absolute; bottom: -.4em; left: -.15em; width: calc(100% + .3em); height: .5em; overflow: visible; color: var(--aurora-stroke); }
 .dark .hero-underline { color: var(--green-500); }
-.hero-underline path { fill: none; stroke: currentColor; stroke-width: 5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.hero-underline path { fill: none; stroke: currentColor; stroke-width: 5; stroke-linecap: round; }
 .home-hero .home-intro { max-width: 34rem; margin-top: 2rem; color: var(--text-body); font-size: 1.1875rem; line-height: 1.6; }
 .home-hero .home-summary { margin-top: .5rem; color: var(--text-muted); font-size: 1rem; }
 .home-hero .home-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 2rem; }
@@ -177,3 +177,23 @@ html[data-motion="full"] .story-visual .app-host::before { animation: night-brea
 #product .product-figure img { display: block; width: 100%; height: auto; border-radius: var(--site-radius-control); box-shadow: 0 2rem 4rem rgb(0 0 0 / 55%); }
 #product .product-figure figcaption { display: flex; flex-wrap: wrap; gap: .5rem .75rem; margin-top: 1rem; font-size: .8125rem; color: var(--night-muted); }
 .real-title { color: var(--night-ink); font-weight: 700; }
+
+/* ---------- How it works: four nodes, wires drawn once ---------- */
+.how-diagram { position: relative; }
+.how-wires { display: none; }
+/* No non-scaling-stroke here: it would measure the dash in screen pixels and cut the wire short of pathLength. */
+.how-wires path { fill: none; stroke: var(--aurora-stroke); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset var(--motion-scene) var(--ease-in-out); }
+.how-wires path:nth-child(n + 3) { transition-delay: .5s; }
+html[data-motion="full"] .how-diagram:not(.is-revealed) .how-wires path { stroke-dashoffset: 1; }
+.how-diagram .how-grid { position: relative; z-index: 1; }
+.how-node { padding: 1.5rem; border: 1px solid var(--site-line); border-radius: var(--site-radius-card); background-color: var(--site-surface); box-shadow: var(--site-shadow-soft); }
+.how-node:last-child { border-color: var(--site-brand); background-color: var(--site-brand); }
+.how-node:last-child :is(h3, p, .how-icon) { color: var(--text-on-accent); }
+@media (min-width: 1000px) {
+  .how-wires { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; }
+  .how-diagram .how-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto; align-items: center; column-gap: clamp(3rem, 7vw, 7rem); row-gap: 2rem; }
+  .how-node:nth-child(1) { grid-column: 1; grid-row: 1 / 3; }
+  .how-node:nth-child(2) { grid-column: 2; grid-row: 1; }
+  .how-node:nth-child(3) { grid-column: 2; grid-row: 2; }
+  .how-node:nth-child(4) { grid-column: 3; grid-row: 1 / 3; }
+}

@@ -248,3 +248,15 @@ test('product chapter stacks in reduced motion and keeps light text on the night
     assert.deepEqual(night, { ready: false, position: 'static', background: 'rgb(4, 6, 5)', title: 'rgb(241, 243, 237)', steps: 4, capture: true }, theme);
   }
 });
+
+test('how it works draws its wires once and keeps them visible without motion', async () => {
+  await browser.visit('/', { width: 1440, height: 900 });
+  await browser.waitFor(ready);
+  assert.equal(await browser.evaluate('getComputedStyle(document.querySelector(".how-wires path")).strokeDashoffset'), '1px');
+  await browser.evaluate('document.querySelector(".how-diagram").scrollIntoView({ block: "center", behavior: "instant" })');
+  await browser.waitFor('document.querySelector(".how-diagram").classList.contains("is-revealed")');
+  await browser.visit('/', { width: 1440, height: 900, reduced: true });
+  await browser.waitFor(ready);
+  const diagram = await browser.evaluate('({ offset: getComputedStyle(document.querySelector(".how-wires path")).strokeDashoffset, hidden: document.querySelector(".how-wires").getAttribute("aria-hidden"), nodes: document.querySelectorAll("#fonctionnement .how-grid > li").length })');
+  assert.deepEqual(diagram, { offset: '0px', hidden: 'true', nodes: 4 });
+});

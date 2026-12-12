@@ -1,11 +1,13 @@
 // Progressive scenes of the Nosia public site. Each module returns early when its markup is absent.
 import { initMotion } from './motion.js';
+import { initReveal } from './reveal.js';
 import { initSpotlight } from './spotlight.js';
 import { initDemo } from './demo.js';
 import { initStory } from './story.js';
 import { initAurora } from './aurora.js';
 
 initMotion();
+initReveal();
 initSpotlight();
 initDemo();
 initStory();
