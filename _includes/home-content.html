@@ -30,13 +30,7 @@
 {% include home-how.html %}
 {% include home-installation.html %}
 
-<section id="description" class="home-content ownership" data-scene="day" aria-labelledby="ownership-title">
-  <div class="container">
-    <header class="section-heading"><p class="eyebrow">{{ product.ownership_eyebrow }}</p><div><h2 id="ownership-title">{{ product.ownership_title }}</h2></div></header>
-    <div class="ownership-grid">{% for item in product.ownership %}<div><h3>{{ item.title }}</h3><p>{{ item.text }}</p></div>{% endfor %}</div>
-    <figure class="home-quote"><blockquote><p>{{ home.quote }}</p></blockquote><figcaption><a href="{{ t.engagement_url | relative_url }}">{{ home.commitment_link }}</a></figcaption></figure>
-  </div>
-</section>
+{% include home-manifesto.html %}
 
 {% include home-resources.html %}
 

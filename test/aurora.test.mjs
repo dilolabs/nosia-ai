@@ -270,3 +270,18 @@ test('the Mac frieze fills once it is read', async () => {
   await browser.waitFor('document.querySelector(".mac-steps").classList.contains("is-revealed")');
   assert.equal(await browser.evaluate('getComputedStyle(document.querySelector(".mac-steps li"), "::before").content'), 'counter(mac-step)');
 });
+
+test('the manifesto lights its words while scrolling and reads fully otherwise', async () => {
+  await browser.visit('/', { width: 1280, height: 900 });
+  await browser.waitFor(ready);
+  assert.equal(await browser.evaluate('document.querySelectorAll("[data-words] .word").length > 8'), true);
+  assert.equal(await browser.evaluate('document.querySelectorAll("[data-words] .word.is-lit").length'), 0);
+  await browser.evaluate('document.querySelector("[data-words]").scrollIntoView({ block: "end", behavior: "instant" })');
+  await browser.waitFor('document.querySelectorAll("[data-words] .word.is-lit").length > 0');
+  await browser.evaluate('document.querySelector("[data-words]").scrollIntoView({ block: "start", behavior: "instant" })');
+  await browser.waitFor('document.querySelector("[data-words]").classList.contains("is-complete")');
+  assert.equal(await browser.evaluate('document.querySelector("#description blockquote").textContent.trim()'), 'Le droit de comprendre un système, de l’adapter et de pouvoir en changer.');
+  await browser.visit('/', { reduced: true });
+  await browser.waitFor(ready);
+  assert.equal(await browser.evaluate('document.querySelector("[data-words]").classList.contains("is-complete")'), true);
+});

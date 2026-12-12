@@ -206,13 +206,9 @@ section { padding-block: var(--site-section); }
 .team-deployment .text-link { font-size: .9375rem; }
 
 /* Ownership is editorial, not another wall of cards. */
-#description.ownership { padding-top: 0; }
 .ownership-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
 .ownership-grid h3 { font-size: 1.25rem; margin-bottom: .75rem; }
 .ownership-grid p { font-size: .9375rem; color: var(--text-muted); }
-.home-quote { margin-top: 3rem; border: 0; border-radius: var(--site-radius-panel); padding: clamp(1.5rem, 4vw, 3rem); background: var(--site-soft); text-align: left; }
-#description .home-quote p { font-size: clamp(1.25rem, 2.5vw, 2rem); line-height: 1.4; letter-spacing: -.025em; color: var(--text-strong); font-weight: 600; max-width: 45ch; }
-.home-quote figcaption { font-size: .9375rem; }
 .company-panel { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); border-radius: var(--site-radius-panel); background: var(--site-tint); padding: clamp(1.5rem, 4vw, 3.5rem); }
 .company-intro h2 { text-align: left; font-size: clamp(1.75rem, 3.2vw, 2.75rem); margin-block: 1.5rem; }
 .company-intro p:not(.eyebrow) { color: var(--text-muted); }
