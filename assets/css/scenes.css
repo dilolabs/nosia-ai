@@ -139,3 +139,41 @@ html[data-motion="full"] .hero-doc-2 { animation: doc-float 8s ease-in-out infin
   .hero-doc-1 { top: .25rem; left: 0; }
   .hero-doc-2 { top: 0; right: 0; }
 }
+
+/* ---------- Night chapter: a CSS band above the canvas, so contrast is measurable ---------- */
+#product.story-section { padding-block: 6rem; }
+.night-stage { position: relative; padding-block: clamp(3rem, 7vw, 6rem); background-color: var(--night); background-image: conic-gradient(from 180deg at 70% 112%, transparent 160deg, rgb(74 222 128 / 7%) 172deg, transparent 178deg, rgb(74 222 128 / 9%) 186deg, transparent 196deg); color: var(--night-ink); border-image: conic-gradient(var(--night) 0 0) fill 0 / / 0 100vmax; }
+/* Full-bleed fades between daylight and the night band; border-image paints without scrollable overflow. */
+.night-stage::before, .night-stage::after { content: ""; position: absolute; left: calc(50% - 50vw); width: 100vw; height: 6rem; pointer-events: none; }
+.night-stage::before { bottom: 100%; background: linear-gradient(transparent, var(--night)); }
+.night-stage::after { top: 100%; background: linear-gradient(var(--night), transparent); }
+.story-visual .app-host { position: relative; isolation: isolate; }
+.story-visual .app-host::before { content: ""; position: absolute; z-index: -1; inset: -20% -15% -30%; background: radial-gradient(50% 50% at 50% 60%, rgb(74 222 128 / 22%), transparent 70%); pointer-events: none; }
+html[data-motion="full"] .story-visual .app-host::before { animation: night-breathe 7s ease-in-out infinite; }
+@keyframes night-breathe { 50% { opacity: .55; } }
+.night-stage :is(h2, h3) { color: var(--night-ink); }
+.night-stage p, .night-stage .section-heading h2 + p { color: var(--night-muted); }
+.night-stage .eyebrow, .night-stage .story-index { color: var(--night-brand); }
+.night-stage a { color: var(--glint); }
+.night-stage :focus-visible { outline-color: var(--night-brand); }
+.story { display: grid; gap: 3rem; margin-top: 3rem; }
+.story-steps { display: grid; gap: 2rem; margin: 0; padding: 0; list-style: none; }
+.story-step { padding-left: 1.25rem; border-left: 2px solid var(--night-line); transition: border-color var(--motion-component) var(--ease-out); }
+.story-index { font-size: .8125rem; font-weight: 800; letter-spacing: .14em; }
+.story-step h3 { margin-top: .5rem; font-size: clamp(1.5rem, 2.6vw, 2.25rem); font-weight: 650; letter-spacing: -.03em; }
+.story-step p:not(.story-index) { max-width: 34rem; margin-top: .75rem; font-size: 1.0625rem; }
+.story[data-chapter="1"] [data-chapter-step="1"], .story[data-chapter="2"] [data-chapter-step="2"], .story[data-chapter="3"] [data-chapter-step="3"], .story[data-chapter="4"] [data-chapter-step="4"] { border-left-color: var(--beam); }
+.story-visual { min-width: 0; }
+.story-visual .nosia-app { box-shadow: 0 0 5rem rgb(74 222 128 / 14%), 0 3rem 6rem rgb(0 0 0 / 60%); }
+.story-hosts { display: flex; flex-wrap: wrap; justify-content: center; gap: .625rem; margin-top: 1.25rem; }
+.story-hosts span { padding: .4rem .875rem; border: 1px solid var(--night-line); border-radius: 999px; color: var(--glint); font-size: .8125rem; font-weight: 700; transition: background-color var(--motion-component) var(--ease-out), color var(--motion-component) var(--ease-out); }
+.story[data-chapter="4"] .story-hosts span:first-child { background-color: var(--night-brand); color: var(--green-950); }
+@media (min-width: 1000px) {
+  .story[data-story-ready] { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; gap: 4rem; }
+  .story[data-story-ready] .story-step { display: flex; flex-direction: column; justify-content: center; min-height: 72vh; }
+  .story[data-story-ready] .story-visual { position: sticky; top: calc(50vh - 14rem); }
+}
+#product .product-figure { width: min(100%, 904px); margin: 4rem auto 0; }
+#product .product-figure img { display: block; width: 100%; height: auto; border-radius: var(--site-radius-control); box-shadow: 0 2rem 4rem rgb(0 0 0 / 55%); }
+#product .product-figure figcaption { display: flex; flex-wrap: wrap; gap: .5rem .75rem; margin-top: 1rem; font-size: .8125rem; color: var(--night-muted); }
+.real-title { color: var(--night-ink); font-weight: 700; }

@@ -13,7 +13,7 @@ for (const path of ['/', '/en/']) {
     assert.equal(await browser.evaluate(`document.querySelector('.home-hero a[href="https://dilolabs.fr/"]')?.checkVisibility()`), true);
     await browser.evaluate('document.querySelector("#product img").scrollIntoView(); document.querySelector("#product img").decode()');
     assert.equal(await browser.evaluate('document.querySelector("#product img").naturalWidth > 800'), true);
-    assert.equal(await browser.evaluate('document.querySelectorAll("#product .product-annotations li").length'), 3);
+    assert.equal(await browser.evaluate('document.querySelectorAll("#product [data-chapter-step]").length'), 4);
     assert.equal(await browser.evaluate('document.querySelectorAll("#fonctionnement ol > li").length'), 4);
     assert.equal(await browser.evaluate(`Boolean(document.querySelector('a[href="https://dilolabs.fr/contact"]'))`), true);
     assert.equal(await browser.evaluate(`document.querySelectorAll('video[autoplay], img[src$=".gif"]').length`), 0);

@@ -1,0 +1,22 @@
+{%- assign product = site.data.product[page.lang] -%}
+{%- assign story = product.story -%}
+<section id="product" class="home-content story-section" data-scene="night" aria-labelledby="product-title">
+  <div class="container">
+    <div class="night-stage">
+      <header class="section-heading"><p class="eyebrow">{{ product.product_eyebrow }}</p><div><h2 id="product-title">{{ product.product_title }}</h2><p>{{ product.product_intro }}</p></div></header>
+      <div class="story" data-story>
+        <ol class="story-steps">
+          {% for chapter in story.chapters %}<li class="story-step" data-chapter-step="{{ forloop.index }}"><p class="story-index">0{{ forloop.index }}</p><h3>{{ chapter.title }}</h3><p>{{ chapter.text }}</p></li>{% endfor %}
+        </ol>
+        <div class="story-visual" aria-hidden="true">
+          <div class="app-host">{% include scene-app.html state="done" %}</div>
+          <p class="story-hosts">{% for host in story.hosts %}<span>{{ host }}</span>{% endfor %}</p>
+        </div>
+      </div>
+      <figure class="product-figure">
+        <picture><source type="image/webp" srcset="{{ '/assets/images/nosia-macos.webp' | relative_url }}"><img src="{{ '/assets/images/nosia-macos.png' | relative_url }}" alt="{{ product.capture_alt | escape }}" width="904" height="574" loading="lazy"></picture>
+        <figcaption><span class="real-title">{{ story.real_title }}</span> {{ product.capture_note }} <a href="{{ '/assets/images/nosia-macos.png' | relative_url }}">{{ product.full_capture }}</a></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>

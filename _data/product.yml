@@ -1,20 +1,20 @@
 fr:
   discover: "Découvrir le fonctionnement"
   by: "Développé par"
-  preview_label: "Nosia, en vrai"
-  preview_type: "Aperçu de l’application Mac"
-  preview_caption: "Une question, vos documents, votre espace de travail."
   capture_note: "Capture réelle extraite du tutoriel Mac v0.6.1, interface en français."
   capture_alt: "Application Nosia : nouvelle conversation, champ de question, ajout de PDF et sélection du compte."
-  workspace_alt: "Espace de travail Nosia : nouvelle conversation et bouton Importer des sources de connaissances."
   product_eyebrow: "02 — Le produit, en pratique"
   product_title: "Un espace pour poser vos questions. Et avancer."
   product_intro: "Une conversation pour réfléchir, vos notes et vos documents pour apporter du contexte. L’interface reste au service de ce que vous cherchez à faire."
   full_capture: "Ouvrir la capture en grand"
-  annotations:
-    - { title: "Posez votre question", text: "Écrivez avec vos mots, pour explorer une idée ou préparer un contenu." }
-    - { title: "Ajoutez vos documents", text: "Joignez un PDF ou importez des sources de connaissances dans votre compte." }
-    - { title: "Choisissez votre espace", text: "Le compte sélectionné détermine les sources utilisées dans la conversation." }
+  story:
+    chapters:
+      - { title: "Posez votre question.", text: "Écrivez avec vos mots, pour explorer une idée ou préparer un contenu. Le compte choisi détermine les sources utilisées." }
+      - { title: "Nosia cherche dans vos documents.", text: "Les passages pertinents de vos notes et documents sont retrouvés avant la rédaction de la réponse." }
+      - { title: "Et vous montre ses sources.", text: "Une réponse peut lister les notes et documents utilisés. Vérifiez l’essentiel dans les sources d’origine." }
+      - { title: "Sur votre Mac. Ou sur vos serveurs.", text: "Dans l’espace « Sur ce Mac », l’IA fonctionne sur votre ordinateur. Pour une équipe, Nosia s’installe sur une infrastructure que vous administrez." }
+    hosts: ["Sur ce Mac", "Sur votre serveur"]
+    real_title: "Nosia, en vrai."
   uses_eyebrow: "01 — Partir de vos usages"
   examples: "Exemples de questions illustratifs, pas des témoignages clients."
   how_eyebrow: "03 — Comment ça fonctionne"
@@ -61,20 +61,20 @@ fr:
 en:
   discover: "See how it works"
   by: "Developed by"
-  preview_label: "This is Nosia"
-  preview_type: "Mac app preview"
-  preview_caption: "A question, your documents, your workspace."
   capture_note: "Actual frame from the Mac v0.6.1 tutorial, French interface."
   capture_alt: "Nosia app: new conversation, question field, PDF attachment and account selection."
-  workspace_alt: "Nosia workspace: new conversation and Import knowledge sources button."
   product_eyebrow: "02 — The product in practice"
   product_title: "A place to ask questions. And move forward."
   product_intro: "A conversation to think things through, your notes and documents to add context. The interface stays focused on what you want to do."
   full_capture: "Open the full-size screenshot"
-  annotations:
-    - { title: "Ask your question", text: "Use your own words to explore an idea or prepare a piece of writing." }
-    - { title: "Add your documents", text: "Attach a PDF or import knowledge sources into your account." }
-    - { title: "Choose your workspace", text: "The selected account determines which sources are used in the conversation." }
+  story:
+    chapters:
+      - { title: "Ask your question.", text: "Use your own words to explore an idea or prepare a piece of writing. The selected account determines which sources are used." }
+      - { title: "Nosia searches your documents.", text: "Relevant passages from your notes and documents are retrieved before the answer is written." }
+      - { title: "And shows you its sources.", text: "An answer can list the notes and documents it used. Check what matters against the original sources." }
+      - { title: "On your Mac. Or on your servers.", text: "In the “On this Mac” workspace, AI runs on your computer. For a team, Nosia runs on infrastructure you administer." }
+    hosts: ["On this Mac", "On your server"]
+    real_title: "The real Nosia."
   uses_eyebrow: "01 — Start with your needs"
   examples: "Illustrative example questions, not customer testimonials."
   how_eyebrow: "03 — How it works"

@@ -173,18 +173,6 @@ section { padding-block: var(--site-section); }
 .inline-invitation .text-link { flex: none; font-size: .9375rem; }
 #features { padding-bottom: 2rem; }
 
-/* Product frame: full images, no clipping by parent panels. */
-.product-panel { padding: clamp(1.25rem, 4vw, 3.5rem); background: var(--site-tint); border-radius: var(--site-radius-panel); }
-.product-panel .section-heading { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
-.product-figure { width: min(100%, 904px); margin-inline: auto; }
-.product-figure img { display: block; width: 100%; height: auto; border-radius: var(--site-radius-control); box-shadow: var(--site-shadow-raised); }
-.product-figure figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .75rem; font-size: .75rem; color: var(--text-muted); margin-top: 1rem; }
-.product-annotations { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; margin-top: 2.5rem; }
-.product-annotations li { display: flex; gap: .875rem; align-items: flex-start; }
-.step-number { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 32px; height: 32px; background: var(--site-surface); border-radius: var(--site-radius-small); color: var(--site-brand); font-size: .75rem; font-weight: 700; }
-.product-annotations h3 { font-size: 1rem; margin-bottom: .5rem; }
-.product-annotations p { color: var(--text-muted); font-size: .875rem; }
-.product-section { padding-bottom: 0; }
 .how-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; list-style: none; }
 .how-icon { color: var(--site-brand); display: inline-flex; margin-bottom: 1rem; }
 .how-grid h3 { margin-bottom: .75rem; }
@@ -306,19 +294,15 @@ body:not(.page-home) .features { padding-block: 3rem; }
 
 @media (max-width: 1000px) {
   .how-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
-  .product-annotations { gap: 1.25rem; }
-  .product-annotations li { flex-direction: column; }
   .footer .footer-grid { gap: 2rem; }
 }
 
 @media (max-width: 800px) {
-  .section-heading, .product-panel .section-heading, .faq-layout { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .section-heading, .faq-layout { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
   .section-heading h2 { max-width: 27ch; }
   .use-grid { grid-template-columns: minmax(0, 1fr); }
   .use-card blockquote { padding-top: 1rem; }
   .inline-invitation { flex-direction: column; align-items: flex-start; gap: 1rem; }
-  .product-annotations { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
-  .product-annotations li { flex-direction: row; }
   .company-panel { grid-template-columns: minmax(0, 1fr); }
   .ownership-grid { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
   .mac-preflight, .other-installations { padding: 1.25rem; }

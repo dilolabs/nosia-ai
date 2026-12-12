@@ -2,10 +2,12 @@
 import { initMotion } from './motion.js';
 import { initSpotlight } from './spotlight.js';
 import { initDemo } from './demo.js';
+import { initStory } from './story.js';
 import { initAurora } from './aurora.js';
 
 initMotion();
 initSpotlight();
 initDemo();
+initStory();
 initAurora();
 document.documentElement.dataset.scenes = 'ready';

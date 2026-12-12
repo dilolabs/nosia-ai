@@ -221,3 +221,30 @@ test('cards follow the pointer and the keyboard with a soft spotlight', async ()
   await browser.evaluate('document.querySelector("#community .card").focus()');
   assert.match(await browser.evaluate('document.querySelector("#community .card").style.getPropertyValue("--x")'), /px$/);
 });
+
+for (const [path, lang] of [['/', 'fr'], ['/en/', 'en']]) {
+  test(`product chapter ${lang} pins the app and follows four product states`, async () => {
+    await browser.visit(path, { width: 1440, height: 900 });
+    await browser.waitFor('document.querySelector("[data-story]")?.hasAttribute("data-story-ready")');
+    assert.equal(await browser.evaluate('getComputedStyle(document.querySelector(".story-visual")).position'), 'sticky');
+    const states = [];
+    for (const step of [1, 2, 3, 4]) {
+      await browser.evaluate(`document.querySelector('[data-chapter-step="${step}"]').scrollIntoView({ block: 'center', behavior: 'instant' })`);
+      await browser.waitFor(`document.querySelector('[data-story]').dataset.chapter === '${step}'`);
+      states.push(await browser.evaluate('document.querySelector("[data-story] [data-app]").dataset.state'));
+    }
+    assert.deepEqual(states, ['typed', 'thinking', 'done', 'done']);
+  });
+}
+
+test('product chapter stacks in reduced motion and keeps light text on the night band', async () => {
+  for (const theme of ['light', 'dark']) {
+    await browser.visit('/', { width: 1440, height: 900, reduced: true, theme });
+    await browser.waitFor(ready);
+    const night = await browser.evaluate(`(() => {
+      const stage = document.querySelector('#product .night-stage');
+      return { ready: document.querySelector('[data-story]').hasAttribute('data-story-ready'), position: getComputedStyle(document.querySelector('.story-visual')).position, background: getComputedStyle(stage).backgroundColor, title: getComputedStyle(stage.querySelector('h2')).color, steps: document.querySelectorAll('#product [data-chapter-step]').length, capture: Boolean(document.querySelector('#product .product-figure img')) };
+    })()`);
+    assert.deepEqual(night, { ready: false, position: 'static', background: 'rgb(4, 6, 5)', title: 'rgb(241, 243, 237)', steps: 4, capture: true }, theme);
+  }
+});
