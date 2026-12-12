@@ -41,28 +41,29 @@ faq:
     a: "Try Ollama to download models, chat and use files in its app. Evaluate Nosia if you need a knowledge base, team accounts and tool connections in a configurable platform. In either case, check the functions and data processing conditions that apply to your usage."
 ---
 
-<section class="hero">
+<section class="hero page-hero" data-scene="dawn">
   <div class="container">
-    <h1>Nosia vs Ollama</h1>
+    <h1 class="duel"><span class="duel-a">Nosia</span> <span class="duel-vs">vs</span> <span class="duel-b">Ollama</span></h1>
     <p class="subtitle">Two approaches to working with AI: run and use models with Ollama, or organize documents, conversations and connections in Nosia. Both offer a chat interface.</p>
+    <div class="page-tools">{% include pause-control.html %}</div>
   </div>
 </section>
 
-<section id="tldr" class="description">
+<section id="tldr" class="description" data-scene="day">
   <div class="container">
     <p><strong>In short:</strong> Ollama is not just a command line: its macOS and Windows app lets you chat with models and attach files. Nosia offers a document platform and tool connections, with local or team deployment.</p>
     <p>RAG (Retrieval Augmented Generation) adds document passages to answers. MCP (Model Context Protocol) links AI to tools. An API is an application programming interface for connecting other software.</p>
   </div>
 </section>
 
-<section id="comparison" class="features">
+<section id="comparison" class="features" data-scene="day">
   <div class="container">
     <h2>Side-by-side comparison</h2>
     {% include comparison-table.html col_a="Nosia" col_b="Ollama" rows=page.comparison %}
   </div>
 </section>
 
-<section id="details" class="description">
+<section id="details" class="description" data-scene="day">
   <div class="container">
     <h2>Model runner vs. platform</h2>
     <p>Ollama makes it easy to download and run models, and its app accepts text and PDFs. Nosia organizes a knowledge base and conversations within accounts, with configurable connections. Choose according to your document workflow and team needs, not an assumed lack of an Ollama interface.</p>
@@ -73,14 +74,14 @@ faq:
   </div>
 </section>
 
-<section id="related" class="description">
+<section id="related" class="description" data-scene="day">
   <div class="container">
     <h2>Another comparison</h2>
     <p>Also comparing against cloud AI services? Read <a href="{{ '/en/nosia-vs-openai/' | relative_url }}">Nosia vs OpenAI / ChatGPT</a>.</p>
   </div>
 </section>
 
-<section id="faq" class="features">
+<section id="faq" class="features" data-scene="day">
   <div class="container">
     <h2>Frequently Asked Questions</h2>
     <div class="faq-list">
@@ -93,3 +94,5 @@ faq:
     </div>
   </div>
 </section>
+
+{% include page-final.html %}

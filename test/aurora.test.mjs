@@ -351,3 +351,17 @@ for (const path of ['/faq/', '/en/faq/']) {
     assert.equal(await browser.evaluate('document.querySelector("#faq").getBoundingClientRect().top >= document.querySelector(".faq-aside").getBoundingClientRect().bottom'), true);
   });
 }
+
+for (const [path, title] of [['/nosia-vs-openai/', 'Nosia vs OpenAI / ChatGPT'], ['/en/nosia-vs-openai/', 'Nosia vs OpenAI / ChatGPT'], ['/nosia-vs-ollama/', 'Nosia vs Ollama'], ['/en/nosia-vs-ollama/', 'Nosia vs Ollama']]) {
+  test(`comparison ${path} reads as a factual duel`, async () => {
+    await browser.visit(path, { width: 1280, reduced: true });
+    const duel = await browser.evaluate(`({ title: document.querySelector('h1').textContent, versus: Boolean(document.querySelector('h1 .duel-vs')), rule: getComputedStyle(document.querySelector('.comparison-table thead th:nth-child(2)')).boxShadow, hero: document.querySelector('.page-hero')?.dataset.scene, final: document.querySelector('.page-final')?.dataset.scene })`);
+    assert.equal(duel.title, title);
+    assert.equal(duel.versus, true);
+    assert.match(duel.rule, /inset/);
+    assert.equal(duel.hero, 'dawn');
+    assert.equal(duel.final, 'aurora');
+    await browser.visit(path, { width: 320, reduced: true });
+    assert.equal(await browser.evaluate('getComputedStyle(document.querySelector(".comparison-table tbody th[scope=row]")).position'), 'sticky');
+  });
+}

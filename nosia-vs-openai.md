@@ -41,27 +41,28 @@ faq:
     a: "Une configuration locale ou auto-hébergée peut conserver les traitements dans votre environnement. Vérifiez aussi le lieu d’exécution des modèles, les services documentaires et les connexions externes activées : ceux-ci peuvent recevoir des données."
 ---
 
-<section class="hero">
+<section class="hero page-hero" data-scene="dawn">
   <div class="container">
-    <h1>Nosia vs OpenAI / ChatGPT</h1>
+    <h1 class="duel"><span class="duel-a">Nosia</span> <span class="duel-vs">vs</span> <span class="duel-b">OpenAI / ChatGPT</span></h1>
     <p class="subtitle">Une alternative auto-hébergée et open source à l'IA cloud d'OpenAI — pensée pour la confidentialité, la souveraineté et le contrôle des données.</p>
+    <div class="page-tools">{% include pause-control.html %}</div>
   </div>
 </section>
 
-<section id="tldr" class="description">
+<section id="tldr" class="description" data-scene="day">
   <div class="container">
     <p><strong>En bref :</strong> <strong>OpenAI / ChatGPT</strong> propose des services hébergés. <strong>Nosia</strong> vous donne le choix d’une application locale ou d’un déploiement sur votre infrastructure. Son code est ouvert et ses modèles et connexions sont configurables. Comparez le parcours utile, les conditions de traitement des données et le coût complet, pas seulement le prix du logiciel.</p>
   </div>
 </section>
 
-<section id="comparison" class="features">
+<section id="comparison" class="features" data-scene="day">
   <div class="container">
     <h2>Comparaison point par point</h2>
     {% include comparison-table.html col_a="Nosia" col_b="OpenAI / ChatGPT" rows=page.comparison %}
   </div>
 </section>
 
-<section id="details" class="description">
+<section id="details" class="description" data-scene="day">
   <div class="container">
     <h2>Confidentialité et souveraineté des données</h2>
     <p>Les services hébergés OpenAI traitent les données selon leurs conditions et la configuration du service choisi. Avec Nosia, vous pouvez choisir une infrastructure et des modèles locaux. Un modèle distant, un traitement documentaire ou un outil externe peut cependant recevoir des données. L’auto-hébergement ne constitue pas à lui seul une garantie de confidentialité ou de conformité réglementaire.</p>
@@ -73,14 +74,14 @@ faq:
   </div>
 </section>
 
-<section id="related" class="description">
+<section id="related" class="description" data-scene="day">
   <div class="container">
     <h2>Autre comparaison</h2>
     <p>Vous hébergez déjà des modèles en local ? Lisez <a href="{{ '/nosia-vs-ollama/' | relative_url }}">Nosia vs Ollama</a>.</p>
   </div>
 </section>
 
-<section id="faq" class="features">
+<section id="faq" class="features" data-scene="day">
   <div class="container">
     <h2>Questions fréquentes</h2>
     <div class="faq-list">
@@ -93,3 +94,5 @@ faq:
     </div>
   </div>
 </section>
+
+{% include page-final.html %}

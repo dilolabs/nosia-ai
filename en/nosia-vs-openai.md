@@ -41,27 +41,28 @@ faq:
     a: "A local or self-hosted configuration can keep processing within your environment. Also check where models run, document processing services and enabled external connections: they may receive data."
 ---
 
-<section class="hero">
+<section class="hero page-hero" data-scene="dawn">
   <div class="container">
-    <h1>Nosia vs OpenAI / ChatGPT</h1>
+    <h1 class="duel"><span class="duel-a">Nosia</span> <span class="duel-vs">vs</span> <span class="duel-b">OpenAI / ChatGPT</span></h1>
     <p class="subtitle">A self-hosted, open-source alternative to OpenAI's cloud AI — built for data privacy, sovereignty, and control.</p>
+    <div class="page-tools">{% include pause-control.html %}</div>
   </div>
 </section>
 
-<section id="tldr" class="description">
+<section id="tldr" class="description" data-scene="day">
   <div class="container">
     <p><strong>In short:</strong> <strong>OpenAI / ChatGPT</strong> offers hosted services. <strong>Nosia</strong> gives you the choice of a local app or deployment on your infrastructure. Its code is open, and its models and connections are configurable. Compare the workflow you need, data processing conditions and total operating cost, not just the software price.</p>
   </div>
 </section>
 
-<section id="comparison" class="features">
+<section id="comparison" class="features" data-scene="day">
   <div class="container">
     <h2>Side-by-side comparison</h2>
     {% include comparison-table.html col_a="Nosia" col_b="OpenAI / ChatGPT" rows=page.comparison %}
   </div>
 </section>
 
-<section id="details" class="description">
+<section id="details" class="description" data-scene="day">
   <div class="container">
     <h2>Privacy &amp; data sovereignty</h2>
     <p>OpenAI’s hosted services process data according to the selected service’s terms and configuration. With Nosia, you can choose local infrastructure and models. However, a remote model, document processing service or external tool may receive data. Self-hosting alone is not a guarantee of confidentiality or regulatory compliance.</p>
@@ -73,14 +74,14 @@ faq:
   </div>
 </section>
 
-<section id="related" class="description">
+<section id="related" class="description" data-scene="day">
   <div class="container">
     <h2>Another comparison</h2>
     <p>Already self-hosting models locally? Read <a href="{{ '/en/nosia-vs-ollama/' | relative_url }}">Nosia vs Ollama</a>.</p>
   </div>
 </section>
 
-<section id="faq" class="features">
+<section id="faq" class="features" data-scene="day">
   <div class="container">
     <h2>Frequently Asked Questions</h2>
     <div class="faq-list">
@@ -93,3 +94,5 @@ faq:
     </div>
   </div>
 </section>
+
+{% include page-final.html %}
